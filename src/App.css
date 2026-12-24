@@ -103,18 +103,19 @@ a {
 
 .products-page article.group h3,
 .products-page article.group .text-slate-900,
-.products-page article.group .text-slate-800 {
-  color: #fff3d2 !important;
-}
-
+.products-page article.group .text-slate-800,
 .products-page article.group .text-slate-600,
 .products-page article.group .text-slate-400 {
-  color: #c8ad91 !important;
+  color: #ffffff !important;
+}
+
+.products-page article.group .product-card__category {
+  color: #ffffff !important;
 }
 
 .products-page article.group button {
-  color: #1b0b04 !important;
-  background: linear-gradient(135deg, #fff4d3, #ffc45c) !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #155e75, #1e3a8a) !important;
 }
 
 .products-page .products-benefits {

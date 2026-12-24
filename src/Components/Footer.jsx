@@ -14,7 +14,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[oklch(25.7%_0.09_281.288)] text-gray-300 mt-1">
+    <footer className="bg-[#0B1F3A] text-gray-300 mt-1">
 
       {/* Top Section */}
       <div className="max-w-7xl mx-auto px-6 lg:px-16 py-16">

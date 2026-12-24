@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
+import FloatingCart from "./FloatingCart";
 
 
 function Layout() {
@@ -10,6 +11,7 @@ function Layout() {
   return (
     <>
       <NavBar />
+      <FloatingCart />
 
      
 

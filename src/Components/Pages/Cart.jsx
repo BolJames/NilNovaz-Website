@@ -68,13 +68,13 @@ const Cart = () => {
         </motion.div>
 
         {/* Cart Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mx-auto w-full max-w-5xl rounded-[16px] border border-cyan-400/20 bg-gradient-to-br from-white/5 to-white/10 p-4 backdrop-blur-xl sm:p-6"
+        >
           {/* Cart Items */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="lg:col-span-2 space-y-4"
-          >
+          <div className="mx-auto w-full space-y-4">
             {items.map((item, index) => (
               <motion.div
                 key={item.id}
@@ -157,30 +157,13 @@ const Cart = () => {
                 </div>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Order Summary */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="h-fit sticky top-24"
-          >
-            <div
-              className="
-                rounded-[16px]
-                border
-                border-cyan-400/20
-                bg-gradient-to-br
-                from-white/5
-                to-white/10
-                backdrop-blur-xl
-                p-6
-                space-y-6
-              "
-            >
+          <div className="mx-auto mt-8 w-full max-w-xl border-t border-cyan-400/20 px-2 pt-6 sm:px-6">
+            <div className="space-y-6 text-center">
               {/* Summary Title */}
-              <h2 className="text-2xl font-bold text-white">Order Summary</h2>
+              <h2 className="text-center text-2xl font-bold text-white">Order Summary</h2>
 
               {/* Price Breakdown */}
               <div className="space-y-3 border-t border-cyan-400/10 pt-6">
@@ -296,8 +279,8 @@ const Cart = () => {
                 ✓ Free delivery on orders above ₹500
               </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
