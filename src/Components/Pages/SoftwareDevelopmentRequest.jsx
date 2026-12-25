@@ -9,6 +9,7 @@ const initialForm = {
   budget: "",
   details: "",
 };
+const WHATSAPP_NUMBER = "91662233856";
 
 export default function SoftwareDevelopmentRequest() {
   const [form, setForm] = useState(initialForm);
@@ -21,6 +22,22 @@ export default function SoftwareDevelopmentRequest() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    const message = [
+      "Software development request",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Company or organization: ${form.company || "Not provided"}`,
+      `Project type: ${form.projectType}`,
+      `Estimated budget: ${form.budget || "Not provided"}`,
+      `Project details: ${form.details}`,
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
     setSubmitted(true);
   };
 
@@ -52,8 +69,8 @@ export default function SoftwareDevelopmentRequest() {
           </div>
           <label>Estimated budget<input name="budget" value={form.budget} onChange={handleChange} placeholder="Optional" /></label>
           <label>Project details<textarea name="details" value={form.details} onChange={handleChange} required rows="6" placeholder="What should we build for you?" /></label>
-          {submitted && <p className="request-form__success"><FaCheckCircle /> Request received. Our team will contact you soon.</p>}
-          <button type="submit">Send request <FaArrowRight /></button>
+          {submitted && <p className="request-form__success"><FaCheckCircle /> Your request is ready in WhatsApp. Send the message there to complete your request.</p>}
+          <button type="submit">Continue to WhatsApp <FaArrowRight /></button>
         </form>
       </div>
     </section>

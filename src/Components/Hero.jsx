@@ -6,16 +6,14 @@ import { motion } from "framer-motion";
 // Imports Framer Motion's motion component.
 // It allows us to animate normal HTML elements such as div, h1, p, button, etc.
 
-import { FaArrowRight, FaPlayCircle } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 // Imports two Font Awesome icons:
 // FaArrowRight -> arrow icon for the "Getting Started" button.
-// FaPlayCircle -> play icon for the "Watch Demo" button.
 
 import heroImage from "../assets/Office.png";
 // Imports the Hero image from the assets folder.
 // Vite will process this image and provide its correct URL.
 
-import { FaRocket } from "react-icons/fa";
 // Imports the rocket icon used in the flying rocket animation.
 
 import { useNavigate } from "react-router-dom";
@@ -39,8 +37,9 @@ const Hero = () => {
 
     <motion.section
       className="
+        hero-section
         relative
-        sm: w-auto
+        w-full
         overflow-hidden
         border
         border-cyan-400/30
@@ -55,6 +54,16 @@ const Hero = () => {
         pb-24
       "
     >
+      <div className="hero-network" aria-hidden="true">
+        <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <path className="hero-network__line" d="M0 350 180 250 360 330 520 180 700 260 880 130 1060 230 1200 150" />
+          <path className="hero-network__line hero-network__line--secondary" d="M70 80 250 190 420 90 600 210 790 80 970 190 1130 70" />
+          <path className="hero-network__line hero-network__line--secondary" d="M180 250 250 190 420 90 520 180 600 210 700 260 790 80 880 130 970 190 1060 230" />
+          {[["0", "350"], ["180", "250"], ["360", "330"], ["520", "180"], ["700", "260"], ["880", "130"], ["1060", "230"], ["250", "190"], ["420", "90"], ["600", "210"], ["790", "80"], ["970", "190"], ["1130", "70"]].map(([cx, cy], index) => (
+            <circle key={`${cx}-${cy}`} className="hero-network__node" cx={cx} cy={cy} r={index % 3 === 0 ? 4 : 2.5} />
+          ))}
+        </svg>
+      </div>
     {/* 
       relative -> allows absolutely positioned elements inside this section.
       overflow-hidden -> prevents animations from escaping the section.
@@ -95,72 +104,20 @@ const Hero = () => {
         // Animation lasts 1 second.
         // The custom easing curve makes the movement feel smooth.
 
-        className="relative text-center mb-20"
+        className="relative z-10 text-center mb-16 sm:mb-20"
         // relative -> allows the rocket to be positioned relative to this container.
         // text-center -> centers the text.
         // mb-20 -> creates space below the heading area.
       >
 
         {/* ====================================================
-            FLYING ROCKET
-            ==================================================== */}
-
-        <motion.div
-          initial={{
-            x: -500,// The rocket starts 500px to the left.
-            y: 250,// The rocket starts 250px downward.
-            rotate: -40,// The rocket starts rotated -40 degrees.
-            opacity: 0,// The rocket starts completely invisible.
-          }}
-          
-          animate={{
-            x: 900,// The rocket moves 900px to the right.
-            y: -250,// The rocket moves 250px upward.
-            rotate: 20,// The rocket rotates to 20 degrees.
-            opacity: [0, 1, 1, 0],// The rocket fades in, stays visible, then fades out.
-          }}
-        
-
-          transition={{
-            duration: 5,// The rocket takes 5 seconds to cross the screen.
-            ease: "easeInOut",// easeInOut makes the movement smoother.
-            repeat: Infinity,// repeat: Infinity makes the animation repeat forever.
-            repeatDelay: 3,// repeatDelay: 3 adds a 3-second pause before launching again.
-          }}
-          
-          className="absolute left-0 top-10 text-[#FBFC13] text-5xl z-20"
-          // absolute -> allows the rocket to move freely.
-          // left-0 -> starts at the left side.
-          // top-10 -> places it near the top.
-          // text-[#FBFC13] -> NilNovaz yellow color.
-          // text-5xl -> makes the rocket large.
-          // z-20 -> places it above other elements.
-        >
-          <FaRocket />
-          {/* Displays the rocket icon. */}
-        </motion.div>
-
-
-        {/* ====================================================
             COMPANY NAME
             ==================================================== */}
 
         <motion.h1
-          animate={{
-            y: [0, -8, 0],
-          }}
-          // Continuously moves the company name:
-          // normal position -> 8px upward -> normal position.
-
-          transition={{
-            duration: 4, // Takes 4 seconds for one floating cycle.
-            repeat: Infinity,// Repeats forever.
-            ease: "easeInOut",// easeInOut makes the floating motion smooth.
-          }}
-          style={{ color: "#010535" }}
-          // Inline CSS setting the text color.
-          // NOTE: "DarkBlue" is not a standard CSS color name.
-          // Use "#010535" if you want the NilNovaz dark blue.
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
 
           className="
             text-3xl 
@@ -171,6 +128,8 @@ const Hero = () => {
             via-blue-500
             to-[#FBFC13]
             drop-shadow-[0_0_20px_rgba(59,130,246,0.6)]
+            bg-clip-text
+            text-transparent
           "
           // text-5xl -> large text on small screens.
           // md:text-6xl -> larger text on medium screens.
@@ -193,20 +152,13 @@ const Hero = () => {
             ==================================================== */}
 
         <motion.p
-          animate={{
-            opacity: [1, 0.6, 1],
-          }}
-          // Makes the tagline continuously fade slightly and return.
-
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{
-            duration: 2,  // One fade cycle takes 2 seconds.
-            repeat: Infinity, // Repeats forever.
+            duration: 0.7,
           }}
         
-          style={{ color: "#FBFC13" }}
-          // Sets the tagline color to NilNovaz yellow.
-
-          className="mt-5 text-2xl lg:text-3xl font-extrabold"
+          className="mt-5 text-xl font-bold text-cyan-200 sm:text-2xl lg:text-3xl"
           // mt-5 -> creates space above the tagline.
           // text-2xl -> large text on smaller screens.
           // lg:text-3xl -> even larger text on large screens.
@@ -249,11 +201,10 @@ const Hero = () => {
           // Animation lasts 1.5 seconds.
           // Starts 0.6 seconds after the Hero heading animation.
 
-          style={{ color: "red" }}
           // Makes this heading red.
           // Inline CSS is being used here intentionally.
 
-          className="mt-8 text-2xl lg:text-4xl font-extrabold"
+          className="mt-8 text-xl font-extrabold text-white sm:text-2xl lg:text-4xl"
           // mt-8 -> adds space above the statement.
           // text-2xl -> large text on smaller screens.
           // lg:text-4xl -> larger text on large screens.
@@ -364,8 +315,8 @@ const Hero = () => {
 
                 We transform businesses and empower the next generation of
                 innovators through software development, AI-powered solutions,
-                technology education, and digital innovation—ensuring that no
-                talent is left behind.
+                technology education, and digital innovation ensuring that no
+                talent is left behind. 
 
                 {/* Hero description. */}
               </p>
@@ -433,42 +384,6 @@ const Hero = () => {
               </motion.button>
 
 
-              {/* ==================================================
-                  WATCH DEMO BUTTON
-                  ================================================== */}
-
-              <motion.button
-              
-                whileHover={{ scale: 1.05 }}
-                // Enlarges the button slightly when hovered.
-
-                whileTap={{ scale: 0.95 }}
-                // Shrinks the button slightly when clicked.
-
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  px-8
-                  py-4
-                  rounded-xl
-                  border
-                  border-white/20
-                  bg-white/5
-                  backdrop-blur-lg
-                  text-white
-                  hover:border-blue-400
-                  transition
-                "
-                // Creates a modern glass-style button.
-              >
-                <FaPlayCircle />
-                {/* Play icon. */}
-
-                Watch Demo
-                {/* Button text. */}
-              </motion.button>
-
             </div>
 
           </motion.div>
@@ -508,7 +423,7 @@ const Hero = () => {
 
             <motion.img
               src={heroImage}
-              // Uses the Office.png image imported at the top.
+              // Uses the office.png image imported at the top.
 
               alt="NilNovaz Technologies Team"
               // Alternative text for accessibility and SEO.
@@ -608,3 +523,5 @@ const Hero = () => {
 export default Hero;
 // Makes the Hero component available to other files,
 // such as Home.jsx.
+
+
