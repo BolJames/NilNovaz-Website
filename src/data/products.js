@@ -558,6 +558,7 @@ const products = [
     available: true,
     comingSoon: false,
   },
+<<<<<<< HEAD
 
 
    {
@@ -649,6 +650,8 @@ const products = [
     comingSoon: false,
   },
 
+=======
+>>>>>>> origin/master
   // ============================================================
   // STATIONERY - SCHOOL SUPPLIES
   // ============================================================
@@ -753,6 +756,7 @@ const products = [
     available: true,
     comingSoon: false,
   },
+<<<<<<< HEAD
 
 
     {
@@ -799,6 +803,8 @@ const products = [
     comingSoon: false,
   },
 
+=======
+>>>>>>> origin/master
   // ============================================================
   // TECHNOLOGY - COMPUTERS (COMING SOON)
   // ============================================================
@@ -1494,6 +1500,7 @@ const products = [
     available: true,
     comingSoon: false,
   },
+<<<<<<< HEAD
 
 
 
@@ -1557,6 +1564,8 @@ const products = [
     comingSoon: false,
   },
 
+=======
+>>>>>>> origin/master
 ];
 
 export default products;

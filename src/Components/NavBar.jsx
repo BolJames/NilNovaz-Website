@@ -22,7 +22,10 @@ const navLinks = [
   { name: "Education", path: "/education" },
   { name: "About", path: "/about" },
   { name: "Contacts", path: "/contacts" },
+<<<<<<< HEAD
     { name: "NilB2B", path: "/b2b" },
+=======
+>>>>>>> origin/master
 ];
 
 const exploreItems = [
@@ -30,12 +33,15 @@ const exploreItems = [
     title: "Digital Software Services",
     items: [
       { name: "Nilstore", path: "/products" },
+<<<<<<< HEAD
       { name: "NilB2B", path: "/b2b" },
       {
         name: "CapitaScope",
         path: "https://boljames.github.io/CapitaScope/",
         external: true,
       },
+=======
+>>>>>>> origin/master
     ],
   },
 
@@ -81,6 +87,7 @@ const exploreItems = [
     ],
   },
 
+<<<<<<< HEAD
   {
     title: "Media & Insights",
     items: [
@@ -95,6 +102,8 @@ const exploreItems = [
     
     ],
   },
+=======
+>>>>>>> origin/master
 
   {
     title: "Opportunities",
@@ -472,7 +481,11 @@ function NavBar() {
     //
     // Nil2Go:
     //
+<<<<<<< HEAD
     // https://boljames.github.io/CapitaScope/
+=======
+    // External items can be opened in a separate tab.
+>>>>>>> origin/master
     //
     // Those links have:
     //
@@ -526,6 +539,10 @@ function NavBar() {
   return (
     <nav
       className="
+<<<<<<< HEAD
+=======
+        site-navbar
+>>>>>>> origin/master
         relative
         z-50
         bg-[#04113a]

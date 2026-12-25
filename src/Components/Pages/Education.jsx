@@ -11,12 +11,15 @@ import {
   FaLanguage,
 } from "react-icons/fa";
 
+<<<<<<< HEAD
 // FRAMER MOTION IMPORTS
 // Provides animation utilities for the page.
 import { motion, scale, useScroll, useTransform } from "framer-motion";
 
 import { useNavigate } from "react-router-dom";
 
+=======
+>>>>>>> origin/master
 // PROGRAM DATA
 // Defines each education program displayed in the grid.
 const programs = [
@@ -100,6 +103,7 @@ const programs = [
 
 ];
 
+<<<<<<< HEAD
 // ANIMATION VARIANTS
 // Controls the staggered entrance of program cards.
 const containerVariants = {
@@ -135,11 +139,17 @@ const cardVariants = {
 // Displays the education programs and learning offerings.
 const Education = () => {
   const navigate = useNavigate ();
+=======
+// EDUCATION COMPONENT
+// Displays the education programs and learning offerings.
+const Education = () => {
+>>>>>>> origin/master
   // Setup scroll-based motion values for future use.
   //const { scrollYProgress } = useScroll();
   //const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
   //const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
 
+<<<<<<< HEAD
   return ( 
    
         <motion.section
@@ -286,6 +296,70 @@ const Education = () => {
           </button>
         </motion.section>
     
+=======
+  return (
+    <section
+      id="education"
+      className="relative overflow-hidden border border-cyan-400/30 bg-[#010535]/40 px-5 py-16 shadow-[0_0_30px_rgba(59,130,246,.4)] backdrop-blur-xl transition-all duration-500 hover:border-[#FBFC13]/70 hover:shadow-[0_0_50px_rgba(251,252,19,.5)] sm:px-8 sm:py-20 lg:px-16"
+    >
+      <div className="mx-auto max-w-[1600px]">
+        <header className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300 sm:text-base">
+            Welcome to NilNovaz Technologies Education Section
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
+            Learn Skills That Shape the Future
+          </h2>
+          <p className="mx-auto mt-5 max-w-3xl leading-7 text-slate-300">
+            NilNovaz Technologies equips students and professionals with practical,
+            industry-relevant skills through expert-led training, mentorship, and
+            career-focused learning programs. Through our Nil2Academy platform, we
+            offer industry-oriented courses that help learners build competitive
+            skills and projects that solve real-world problems.
+          </p>
+        </header>
+
+        <h3 className="mb-8 text-center text-2xl font-extrabold text-white sm:text-3xl">
+          Our Courses and Certifications
+        </h3>
+
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {programs.map((program) => (
+            <article
+              key={program.id}
+              className="reference-card service-card flex h-full flex-col"
+            >
+              <div className="reference-card__header">
+                <div className="reference-card__icon grid h-16 w-16 shrink-0 place-items-center rounded-2xl">
+                  {program.icon}
+                </div>
+                <h3 className="reference-card__title">{program.title}</h3>
+              </div>
+              <p className="reference-card__description flex-1">
+                {program.description}
+              </p>
+              <div className="reference-card__footer">
+                <span className="reference-card__meta">Learn with NilNovaz</span>
+                <span className="reference-card__cta">
+                  Explore <FaArrowRight />
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            className="rounded-xl bg-red-600 px-6 py-3 font-bold text-white transition hover:bg-blue-600"
+            onClick={() => alert("Nil2Academy Launching soon")}
+          >
+            Getting started
+          </button>
+        </div>
+      </div>
+    </section>
+>>>>>>> origin/master
   );
 };
 

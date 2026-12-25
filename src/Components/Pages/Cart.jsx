@@ -13,7 +13,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaTrash, FaShoppingBag, FaArrowRight, FaMinus, FaPlus } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
+<<<<<<< HEAD
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
+=======
+import {
+  convertToUsd,
+  formatLocalizedCurrency,
+} from "../../utils/currencyFormatter";
+>>>>>>> origin/master
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -59,10 +66,17 @@ const Cart = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
+<<<<<<< HEAD
           <h1 className="text-4xl font-extrabold text-white mb-2">
             Shopping Cart
           </h1>
           <p className="text-gray-400">
+=======
+          <h1 className="text-4xl font-extrabold text-center text-white mb-2">
+            Shopping Cart
+          </h1>
+          <p className="text-gray-400 text-center">
+>>>>>>> origin/master
             {items.length} item{items.length !== 1 ? "s" : ""} in your cart
           </p>
         </motion.div>
@@ -178,10 +192,17 @@ const Cart = () => {
                 <div className="flex justify-between items-center text-gray-400 text-sm">
                   <span>Delivery</span>
                   <span>
+<<<<<<< HEAD
                     {subtotal > 500 ? (
                       <span className="text-green-400">Free</span>
                     ) : (
                       "₹99"
+=======
+                    {subtotal > convertToUsd(500, "INR") ? (
+                      <span className="text-green-400">Free</span>
+                    ) : (
+                      formatLocalizedCurrency(99, "INR")
+>>>>>>> origin/master
                     )}
                   </span>
                 </div>
@@ -276,7 +297,11 @@ const Cart = () => {
 
               {/* Info */}
               <div className="bg-cyan-500/10 border border-cyan-400/20 rounded-lg p-3 text-xs text-gray-400 text-center">
+<<<<<<< HEAD
                 ✓ Free delivery on orders above ₹500
+=======
+                ✓ Free delivery on orders above {formatLocalizedCurrency(500, "INR")}
+>>>>>>> origin/master
               </div>
             </div>
           </div>

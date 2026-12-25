@@ -6,16 +6,25 @@ import { motion } from "framer-motion";
 // Imports Framer Motion's motion component.
 // It allows us to animate normal HTML elements such as div, h1, p, button, etc.
 
+<<<<<<< HEAD
 import { FaArrowRight, FaPlayCircle } from "react-icons/fa";
 // Imports two Font Awesome icons:
 // FaArrowRight -> arrow icon for the "Getting Started" button.
 // FaPlayCircle -> play icon for the "Watch Demo" button.
+=======
+import { FaArrowRight } from "react-icons/fa";
+// Imports two Font Awesome icons:
+// FaArrowRight -> arrow icon for the "Getting Started" button.
+>>>>>>> origin/master
 
 import heroImage from "../assets/Office.png";
 // Imports the Hero image from the assets folder.
 // Vite will process this image and provide its correct URL.
 
+<<<<<<< HEAD
 import { FaRocket } from "react-icons/fa";
+=======
+>>>>>>> origin/master
 // Imports the rocket icon used in the flying rocket animation.
 
 import { useNavigate } from "react-router-dom";
@@ -39,8 +48,14 @@ const Hero = () => {
 
     <motion.section
       className="
+<<<<<<< HEAD
         relative
         sm: w-auto
+=======
+        hero-section
+        relative
+        w-full
+>>>>>>> origin/master
         overflow-hidden
         border
         border-cyan-400/30
@@ -55,6 +70,19 @@ const Hero = () => {
         pb-24
       "
     >
+<<<<<<< HEAD
+=======
+      <div className="hero-network" aria-hidden="true">
+        <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <path className="hero-network__line" d="M0 350 180 250 360 330 520 180 700 260 880 130 1060 230 1200 150" />
+          <path className="hero-network__line hero-network__line--secondary" d="M70 80 250 190 420 90 600 210 790 80 970 190 1130 70" />
+          <path className="hero-network__line hero-network__line--secondary" d="M180 250 250 190 420 90 520 180 600 210 700 260 790 80 880 130 970 190 1060 230" />
+          {[["0", "350"], ["180", "250"], ["360", "330"], ["520", "180"], ["700", "260"], ["880", "130"], ["1060", "230"], ["250", "190"], ["420", "90"], ["600", "210"], ["790", "80"], ["970", "190"], ["1130", "70"]].map(([cx, cy], index) => (
+            <circle key={`${cx}-${cy}`} className="hero-network__node" cx={cx} cy={cy} r={index % 3 === 0 ? 4 : 2.5} />
+          ))}
+        </svg>
+      </div>
+>>>>>>> origin/master
     {/* 
       relative -> allows absolutely positioned elements inside this section.
       overflow-hidden -> prevents animations from escaping the section.
@@ -95,13 +123,18 @@ const Hero = () => {
         // Animation lasts 1 second.
         // The custom easing curve makes the movement feel smooth.
 
+<<<<<<< HEAD
         className="relative text-center mb-20"
+=======
+        className="relative z-10 text-center mb-16 sm:mb-20"
+>>>>>>> origin/master
         // relative -> allows the rocket to be positioned relative to this container.
         // text-center -> centers the text.
         // mb-20 -> creates space below the heading area.
       >
 
         {/* ====================================================
+<<<<<<< HEAD
             FLYING ROCKET
             ==================================================== */}
 
@@ -142,10 +175,13 @@ const Hero = () => {
 
 
         {/* ====================================================
+=======
+>>>>>>> origin/master
             COMPANY NAME
             ==================================================== */}
 
         <motion.h1
+<<<<<<< HEAD
           animate={{
             y: [0, -8, 0],
           }}
@@ -161,6 +197,11 @@ const Hero = () => {
           // Inline CSS setting the text color.
           // NOTE: "DarkBlue" is not a standard CSS color name.
           // Use "#010535" if you want the NilNovaz dark blue.
+=======
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+>>>>>>> origin/master
 
           className="
             text-3xl 
@@ -171,6 +212,11 @@ const Hero = () => {
             via-blue-500
             to-[#FBFC13]
             drop-shadow-[0_0_20px_rgba(59,130,246,0.6)]
+<<<<<<< HEAD
+=======
+            bg-clip-text
+            text-transparent
+>>>>>>> origin/master
           "
           // text-5xl -> large text on small screens.
           // md:text-6xl -> larger text on medium screens.
@@ -193,6 +239,7 @@ const Hero = () => {
             ==================================================== */}
 
         <motion.p
+<<<<<<< HEAD
           animate={{
             opacity: [1, 0.6, 1],
           }}
@@ -207,6 +254,15 @@ const Hero = () => {
           // Sets the tagline color to NilNovaz yellow.
 
           className="mt-5 text-2xl lg:text-3xl font-extrabold"
+=======
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 0.7,
+          }}
+        
+          className="mt-5 text-xl font-bold text-cyan-200 sm:text-2xl lg:text-3xl"
+>>>>>>> origin/master
           // mt-5 -> creates space above the tagline.
           // text-2xl -> large text on smaller screens.
           // lg:text-3xl -> even larger text on large screens.
@@ -249,11 +305,18 @@ const Hero = () => {
           // Animation lasts 1.5 seconds.
           // Starts 0.6 seconds after the Hero heading animation.
 
+<<<<<<< HEAD
           style={{ color: "red" }}
           // Makes this heading red.
           // Inline CSS is being used here intentionally.
 
           className="mt-8 text-2xl lg:text-4xl font-extrabold"
+=======
+          // Makes this heading red.
+          // Inline CSS is being used here intentionally.
+
+          className="mt-8 text-xl font-extrabold text-white sm:text-2xl lg:text-4xl"
+>>>>>>> origin/master
           // mt-8 -> adds space above the statement.
           // text-2xl -> large text on smaller screens.
           // lg:text-4xl -> larger text on large screens.
@@ -364,8 +427,13 @@ const Hero = () => {
 
                 We transform businesses and empower the next generation of
                 innovators through software development, AI-powered solutions,
+<<<<<<< HEAD
                 technology education, and digital innovation—ensuring that no
                 talent is left behind.
+=======
+                technology education, and digital innovation ensuring that no
+                talent is left behind. 
+>>>>>>> origin/master
 
                 {/* Hero description. */}
               </p>
@@ -433,6 +501,7 @@ const Hero = () => {
               </motion.button>
 
 
+<<<<<<< HEAD
               {/* ==================================================
                   WATCH DEMO BUTTON
                   ================================================== */}
@@ -469,6 +538,8 @@ const Hero = () => {
                 {/* Button text. */}
               </motion.button>
 
+=======
+>>>>>>> origin/master
             </div>
 
           </motion.div>
@@ -508,7 +579,11 @@ const Hero = () => {
 
             <motion.img
               src={heroImage}
+<<<<<<< HEAD
               // Uses the Office.png image imported at the top.
+=======
+              // Uses the office.png image imported at the top.
+>>>>>>> origin/master
 
               alt="NilNovaz Technologies Team"
               // Alternative text for accessibility and SEO.
@@ -608,3 +683,8 @@ const Hero = () => {
 export default Hero;
 // Makes the Hero component available to other files,
 // such as Home.jsx.
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> origin/master

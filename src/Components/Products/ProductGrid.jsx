@@ -26,12 +26,23 @@ const ProductGrid = ({
       <div
         className="
           grid
+<<<<<<< HEAD
           grid-cols-2
           sm:grid-cols-3
           lg:grid-cols-4
           xl:grid-cols-5
           gap-4
           sm:gap-5
+=======
+          product-card-grid
+          grid-cols-1
+          min-[380px]:grid-cols-2
+          sm:grid-cols-3
+          lg:grid-cols-4
+          xl:grid-cols-5
+          gap-3
+          sm:gap-4
+>>>>>>> origin/master
         "
       >
         {[...Array(8)].map((_, i) => (
@@ -111,12 +122,23 @@ const ProductGrid = ({
     <div
       className="
         grid
+<<<<<<< HEAD
         grid-cols-2
         sm:grid-cols-3
         lg:grid-cols-4
         xl:grid-cols-5
         gap-4
         sm:gap-5
+=======
+        product-card-grid
+        grid-cols-1
+        min-[380px]:grid-cols-2
+        sm:grid-cols-3
+        lg:grid-cols-4
+        xl:grid-cols-5
+        gap-3
+        sm:gap-4
+>>>>>>> origin/master
       "
     >
       {products.map((product, index) => (

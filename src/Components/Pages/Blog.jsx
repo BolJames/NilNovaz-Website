@@ -110,7 +110,11 @@ export default function Blogs() {
             {blogs.map((blog) => (
               <article
                 key={blog.id}
+<<<<<<< HEAD
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+=======
+                className="overflow-hidden rounded-2xl bg-white shadow-sm"
+>>>>>>> origin/master
               >
 
                 {/* Image Placeholder */}

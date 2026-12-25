@@ -5,6 +5,7 @@ import {
   useMemo,
   useState,
 } from "react";
+<<<<<<< HEAD
 
 const CartContext = createContext(null);
 const B2BCartContext = createContext(null);
@@ -15,6 +16,19 @@ const STORAGE_KEY = "nilnovaz-b2b-cart";
 const readCustomerCart = () => {
   try {
     const saved = localStorage.getItem(CART_STORAGE_KEY);
+=======
+import { convertToUsd } from "../utils/currencyFormatter";
+
+const B2BCartContext = createContext(null);
+const CartContext = createContext(null);
+
+const STORAGE_KEY = "nilnovaz-b2b-cart";
+const STOREFRONT_STORAGE_KEY = "nilnovaz-storefront-cart";
+
+const readStorefrontCart = () => {
+  try {
+    const saved = localStorage.getItem(STOREFRONT_STORAGE_KEY);
+>>>>>>> origin/master
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);
@@ -25,10 +39,17 @@ const readCustomerCart = () => {
 };
 
 export function CartProvider({ children }) {
+<<<<<<< HEAD
   const [items, setItems] = useState(() => readCustomerCart());
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+=======
+  const [items, setItems] = useState(() => readStorefrontCart());
+
+  useEffect(() => {
+    localStorage.setItem(STOREFRONT_STORAGE_KEY, JSON.stringify(items));
+>>>>>>> origin/master
   }, [items]);
 
   const addItem = (product, quantity = 1) => {
@@ -67,6 +88,7 @@ export function CartProvider({ children }) {
   };
 
   const clearCart = () => setItems([]);
+<<<<<<< HEAD
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
     0
@@ -80,11 +102,37 @@ export function CartProvider({ children }) {
     updateQuantity,
     removeItem,
     clearCart,
+=======
+  const itemCount = useMemo(
+    () => items.reduce((count, item) => count + item.quantity, 0),
+    [items]
+  );
+  const subtotal = useMemo(
+    () =>
+      items.reduce(
+        (sum, item) =>
+          sum + convertToUsd(Number(item.price), item.currency) * item.quantity,
+        0
+      ),
+    [items]
+  );
+  const tax = subtotal * 0.05;
+
+  const value = {
+    items,
+>>>>>>> origin/master
     itemCount,
     subtotal,
     tax,
     total: subtotal + tax,
     isEmpty: items.length === 0,
+<<<<<<< HEAD
+=======
+    addItem,
+    updateQuantity,
+    removeItem,
+    clearCart,
+>>>>>>> origin/master
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

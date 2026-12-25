@@ -15,8 +15,14 @@ import {
   FaCheck,
   FaLock,
   FaCreditCard,
+<<<<<<< HEAD
   FaWallet,
   FaUniversity,
+=======
+  FaUniversity,
+  FaMobileAlt,
+  FaMoneyBillWave,
+>>>>>>> origin/master
 } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
@@ -297,6 +303,10 @@ const Checkout = () => {
                       <option value="USA">USA</option>
                       <option value="UK">UK</option>
                       <option value="Canada">Canada</option>
+<<<<<<< HEAD
+=======
+                      <option value="Rwanda">Rwanda</option>
+>>>>>>> origin/master
                     </select>
                   </div>
 
@@ -329,8 +339,25 @@ const Checkout = () => {
                 <div className="space-y-3 mb-6">
                   {[
                     { id: "card", label: "Credit / Debit Card", icon: FaCreditCard },
+<<<<<<< HEAD
                     { id: "upi", label: "UPI", icon: FaWallet },
                     { id: "bank", label: "Bank Transfer", icon: FaUniversity },
+=======
+                    { id: "stripe", label: "Stripe Pay", icon: FaCreditCard },
+                    { id: "mobile-money", label: "Mobile Money", icon: FaMobileAlt },
+                    { id: "mpesa", label: "M-Pesa", icon: FaMobileAlt },
+                    {
+                      id: "rwanda-mobile-money",
+                      label: "Rwanda Mobile Money (MTN MoMo / Airtel Money)",
+                      icon: FaMobileAlt,
+                    },
+                    { id: "bank", label: "Bank Transfer", icon: FaUniversity },
+                    {
+                      id: "cash-on-delivery",
+                      label: "Cash on Delivery",
+                      icon: FaMoneyBillWave,
+                    },
+>>>>>>> origin/master
                   ].map((method) => (
                     <label
                       key={method.id}
@@ -395,6 +422,15 @@ const Checkout = () => {
                   </div>
                 )}
 
+<<<<<<< HEAD
+=======
+                <p className="mb-6 text-sm text-amber-300">
+                  Payment processing is not connected yet. These options are
+                  displayed for checkout selection; order placement currently
+                  runs in demo mode.
+                </p>
+
+>>>>>>> origin/master
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -455,8 +491,13 @@ const Checkout = () => {
                   <span>{formatLocalizedCurrency(total, "USD")}</span>
               </div>
 
+<<<<<<< HEAD
               <div className="mt-6 p-4 bg-green-500/10 border border-green-400/20 rounded-lg text-sm text-green-400 flex items-center gap-2">
                 <FaLock /> Secure checkout powered by Razorpay
+=======
+              <div className="mt-6 p-4 bg-amber-500/10 border border-amber-400/20 rounded-lg text-sm text-amber-300 flex items-center gap-2">
+                <FaLock /> Payment provider setup required to process payments
+>>>>>>> origin/master
               </div>
             </div>
           </motion.div>

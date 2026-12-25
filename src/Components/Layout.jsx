@@ -2,6 +2,10 @@ import { Outlet, useLocation } from "react-router-dom";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import FloatingCart from "./FloatingCart";
+<<<<<<< HEAD
+=======
+import FloatingWhatsApp from "./FloatingWhatsApp";
+>>>>>>> origin/master
 
 
 function Layout() {
@@ -12,6 +16,10 @@ function Layout() {
     <>
       <NavBar />
       <FloatingCart />
+<<<<<<< HEAD
+=======
+      <FloatingWhatsApp />
+>>>>>>> origin/master
 
      
 
@@ -26,4 +34,8 @@ function Layout() {
   );
 }
 
+<<<<<<< HEAD
 export default Layout;
+=======
+export default Layout;
+>>>>>>> origin/master
