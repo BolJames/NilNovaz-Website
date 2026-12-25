@@ -22,7 +22,6 @@ const navLinks = [
   { name: "Education", path: "/education" },
   { name: "About", path: "/about" },
   { name: "Contacts", path: "/contacts" },
-    { name: "NilB2B", path: "/b2b" },
 ];
 
 const exploreItems = [
@@ -30,12 +29,6 @@ const exploreItems = [
     title: "Digital Software Services",
     items: [
       { name: "Nilstore", path: "/products" },
-      { name: "NilB2B", path: "/b2b" },
-      {
-        name: "CapitaScope",
-        path: "https://boljames.github.io/CapitaScope/",
-        external: true,
-      },
     ],
   },
 
@@ -81,20 +74,6 @@ const exploreItems = [
     ],
   },
 
-  {
-    title: "Media & Insights",
-    items: [
-      {
-        name: "Tech News",
-        path: "/TechNews",
-      },
-      {
-        name: "Blogs",
-        path: "/Blogs",
-      },
-    
-    ],
-  },
 
   {
     title: "Opportunities",
@@ -472,7 +451,7 @@ function NavBar() {
     //
     // Nil2Go:
     //
-    // https://boljames.github.io/CapitaScope/
+    // External items can be opened in a separate tab.
     //
     // Those links have:
     //
@@ -526,6 +505,7 @@ function NavBar() {
   return (
     <nav
       className="
+        site-navbar
         relative
         z-50
         bg-[#04113a]

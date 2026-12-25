@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaSearch, FaTimes } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 function SearchBar() {
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
 
   const handleSearch = () => {
-    if (!query.trim()) return;
+    const searchQuery = query.trim();
+    if (!searchQuery) return;
 
-    // Later this can call your backend API
-    console.log("Searching:", query);
-
-    alert(`Searching for: ${query}`);
+    navigate(`/products?search=${encodeURIComponent(searchQuery)}`);
   };
 
   return (
@@ -20,7 +20,14 @@ function SearchBar() {
       transition={{ duration: 0.25 }}
       className="w-full max-w-xl"
     >
-      <div className="relative flex items-center">
+      <form
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          handleSearch();
+        }}
+        className="relative flex items-center"
+      >
 
         {/* Search Icon */}
         <FaSearch className="absolute left-5 text-gray-400 text-lg" />
@@ -28,14 +35,10 @@ function SearchBar() {
         {/* Input */}
         <input
           type="text"
-          placeholder="Search services, products, courses..."
+          aria-label="Search products"
+          placeholder="Search products by name, category, or SKU..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              handleSearch();
-            }
-          }}
           className="
             w-full
             h-12
@@ -61,6 +64,8 @@ function SearchBar() {
         {/* Clear Button */}
         {query && (
           <motion.button
+            type="button"
+            aria-label="Clear search"
             whileTap={{ scale: 0.9 }}
             onClick={() => setQuery("")}
             className="
@@ -81,7 +86,7 @@ function SearchBar() {
             boxShadow: "0 0 20px rgba(19, 46, 252, 0.57)",
           }}
           whileTap={{ scale: 0.95 }}
-          onClick={handleSearch}
+          type="submit"
           className="
             absolute
             right-1
@@ -98,7 +103,7 @@ function SearchBar() {
           Search
         </motion.button>
 
-      </div>
+      </form>
     </motion.div>
   );
 }

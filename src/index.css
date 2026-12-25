@@ -3,9 +3,8 @@
 :root {
   color-scheme: dark;
   font-family: Inter, "Segoe UI", sans-serif;
-}
-h1{
-  color: red;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 html {
@@ -14,8 +13,8 @@ html {
 
 body {
   margin: 0;
-  color: #0f172a;
-
+  color: #eaf3ff;
+  background: #050b18;
 }
 
 ::selection {
@@ -50,5 +49,16 @@ body {
 
 .animate-fade-up {
   animation: fade-up 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 

@@ -109,7 +109,7 @@ export default function TechNews() {
             {news.map((item) => (
               <article
                 key={item.id}
-                className="group rounded-2xl bg-white p-6 shadow-sm transition hover:shadow-lg md:p-8"
+                className="group rounded-2xl bg-white p-6 shadow-sm md:p-8"
               >
 
                 <div className="flex flex-col gap-6 md:flex-row md:items-center">

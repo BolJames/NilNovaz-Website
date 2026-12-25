@@ -27,10 +27,8 @@ export default function AccountMenu({ onNavigate }) {
     closeMenu();
     navigate("/");
   };
-console.log("AccountMenu authentication:", {
-  user,
-  isAuthenticated,
-});
+  const userInitial = String(user?.fullName || user?.email || "U").trim().charAt(0).toUpperCase() || "U";
+
   return (
     <div ref={menuRef} className="relative">
      <button
@@ -45,13 +43,15 @@ console.log("AccountMenu authentication:", {
   }
   className="flex items-center gap-2 rounded-xl px-4 py-2 text-white transition hover:bg-orange-500/10 hover:text-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400"
 >
-  <FaUserCircle className="text-2xl" />
-
   {isAuthenticated ? (
-    <span className="text-sm font-semibold">
-      {user?.fullName || "Account"}
+    <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-sm font-extrabold text-white">
+      {userInitial}
     </span>
   ) : (
+    <FaUserCircle className="text-2xl" />
+  )}
+
+  {!isAuthenticated && (
     <span className="text-sm font-bold">
       Create account
     </span>

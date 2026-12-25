@@ -398,7 +398,7 @@ const ProductDetails = () => {
             <div className="bg-cyan-500/10 border border-cyan-400/20 rounded-lg p-4 space-y-2">
               <h4 className="font-bold text-cyan-300">Shipping & Delivery</h4>
               <p className="text-sm text-gray-400">
-                Free delivery on orders above ₹500. Estimated delivery: 3-5 business days.
+                Free delivery on orders above {formatLocalizedCurrency(500, "INR")}. Estimated delivery: 3-5 business days.
               </p>
             </div>
           </motion.div>

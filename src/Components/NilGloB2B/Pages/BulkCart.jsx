@@ -7,6 +7,7 @@ import {
   FaArrowLeft,
   FaFileInvoiceDollar,
 } from "react-icons/fa";
+import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
 
 const initialCart = [
   {
@@ -162,7 +163,7 @@ export default function BulkCart() {
                       </p>
 
                       <p className="mt-2 font-semibold text-cyan-600">
-                        ₹{item.price.toLocaleString()} / {item.unit}
+                        {formatLocalizedCurrency(item.price, "INR")} / {item.unit}
                       </p>
 
                       <p className="mt-1 text-xs text-slate-500">
@@ -202,7 +203,7 @@ export default function BulkCart() {
                     <div className="text-right">
 
                       <p className="font-bold text-slate-900">
-                        ₹{(item.price * item.quantity).toLocaleString()}
+                        {formatLocalizedCurrency(item.price * item.quantity, "INR")}
                       </p>
 
                       <button
@@ -257,7 +258,7 @@ export default function BulkCart() {
                     </span>
 
                     <span className="text-xl font-bold text-cyan-600">
-                      ₹{subtotal.toLocaleString()}
+                      {formatLocalizedCurrency(subtotal, "INR")}
                     </span>
 
                   </div>

@@ -10,6 +10,7 @@
 // const products = await productService.getProducts();
 
 import products from "../data/products";
+import { convertToUsd } from "../utils/currencyFormatter";
 
 /**
  * Simulates API delay for realistic async behavior
@@ -159,7 +160,7 @@ export const searchProducts = async (query) => {
     }
 
     await sleep(API_DELAY);
-    const lowerQuery = query.toLowerCase();
+    const lowerQuery = query.trim().toLowerCase();
     return products.filter((p) => {
       return (
         p.name.toLowerCase().includes(lowerQuery) ||
@@ -248,10 +249,16 @@ export const sortProducts = (productList, sortBy) => {
       sorted.sort((a, b) => b.featured - a.featured);
       break;
     case "price-low-high":
-      sorted.sort((a, b) => a.price - b.price);
+      sorted.sort(
+        (a, b) =>
+          convertToUsd(a.price, a.currency) - convertToUsd(b.price, b.currency)
+      );
       break;
     case "price-high-low":
-      sorted.sort((a, b) => b.price - a.price);
+      sorted.sort(
+        (a, b) =>
+          convertToUsd(b.price, b.currency) - convertToUsd(a.price, a.currency)
+      );
       break;
     case "rating":
       sorted.sort((a, b) => b.rating - a.rating);
@@ -306,7 +313,7 @@ export const getSubcategoriesByCategory = async (category) => {
  */
 export const getPriceRange = async () => {
   try {
-    const prices = products.map((p) => p.price);
+    const prices = products.map((p) => convertToUsd(p.price, p.currency));
     return {
       min: Math.min(...prices),
       max: Math.max(...prices),

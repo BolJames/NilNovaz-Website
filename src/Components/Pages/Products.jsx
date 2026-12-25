@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FaArrowRight, FaCreditCard, FaMagic, FaSearch, FaShieldAlt, FaTag, FaTruck, FaBoxes} from "react-icons/fa";
+import { FaArrowRight, FaCreditCard, FaMagic, FaSearch, FaShieldAlt, FaTag, FaTruck } from "react-icons/fa";
 import ProductGrid from "../Products/ProductGrid";
 import ProductFilters from "../Products/ProductFilters";
 import ProductCard from "../Products/ProductCard";
 import * as productService from "../../services/productService";
+import { convertToUsd } from "../../utils/currencyFormatter";
 
 const productSections = {
   stationery: { title: "Stationery & office supplies", description: "Thoughtful essentials for your desk, classroom, and next big idea.", matches: (p) => ["Stationery", "Stationary"].includes(p.category) },
@@ -22,11 +23,11 @@ const benefits = [
 
 const StoreProducts = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = searchParams.get("search") ?? "";
   const [allProducts, setAllProducts] = useState([]);
   const [displayedProducts, setDisplayedProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
   const [activeFilters, setActiveFilters] = useState({});
   const [categories, setCategories] = useState([]);
   const [priceRange, setPriceRange] = useState({ min: 0, max: 100000 });
@@ -57,8 +58,8 @@ const StoreProducts = () => {
         if (activeFilters.availability?.length) {
           filtered = filtered.filter((p) => (activeFilters.availability.includes("comingSoon") && p.comingSoon) || (activeFilters.availability.includes("outOfStock") && !p.available && !p.comingSoon) || (activeFilters.availability.includes("inStock") && p.available && !p.comingSoon));
         } else if (!activeSection) filtered = filtered.filter((p) => p.available && !p.comingSoon);
-        if (activeFilters.minPrice !== undefined) filtered = filtered.filter((p) => p.price >= activeFilters.minPrice);
-        if (activeFilters.maxPrice !== undefined) filtered = filtered.filter((p) => p.price <= activeFilters.maxPrice);
+        if (activeFilters.minPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) >= activeFilters.minPrice);
+        if (activeFilters.maxPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) <= activeFilters.maxPrice);
         if (activeFilters.sortBy) filtered = productService.sortProducts(filtered, activeFilters.sortBy);
         setDisplayedProducts(filtered);
       } catch (error) { console.error("Error applying filters:", error); }
@@ -102,7 +103,12 @@ const StoreProducts = () => {
       <motion.label initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.55 }} 
       className="group mx-auto mt-9 flex max-w-3xl items-center rounded-2xl border border-white/20 bg-white p-2 shadow-2xl shadow-slate-950/25
      transition focus-within:ring-4 focus-within:ring-cyan-300/30"><FaSearch className="ml-3 text-slate-400 transition group-focus-within:text-blue-600" />
-     <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by product, category, or SKU" 
+     <input value={searchQuery} onChange={(e) => {
+       const nextParams = new URLSearchParams(searchParams);
+       if (e.target.value) nextParams.set("search", e.target.value);
+       else nextParams.delete("search");
+       setSearchParams(nextParams, { replace: true });
+     }} placeholder="Search by product, category, or SKU" 
      className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 sm:text-base" />
      <span className="hidden rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 sm:block">Search</span></motion.label>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} 
@@ -136,7 +142,7 @@ const StoreProducts = () => {
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Loved by customers</span>
         <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-white/90">Featured picks</h2></div><button onClick={() => navigate("/products")} 
         className="hidden items-center gap-2 text-sm font-bold text-blue-700 sm:flex">View all <FaArrowRight /></button></div>
-        <div className="grid grid-cols-5 gap-1.5 sm:gap-2 lg:grid-cols-7 lg:gap-3">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
+        <div className="product-card-grid grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
         index={i} />)}</div></div>
         
     </section>}
@@ -147,51 +153,14 @@ const StoreProducts = () => {
      viewport={{ once: true, margin: "-80px" }} className="scroll-mt-24"><div className="mb-7 flex items-end justify-between gap-4"><div>
       <h2 className="text-2xl font-extrabold text-white/90 tracking-tight sm:text-3xl">{section.title}</h2><p className="mt-2 text-yellow-400 font-extrabold text-2xl">{section.description}</p>
       </div><span className="hidden text-sm font-semibold text-pink-500 sm:block">{products.length} picks</span></div><div 
-      className="grid grid-cols-5 gap-1.5 sm:gap-2 lg:grid-cols-7 lg:gap-3">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
+      className="product-card-grid grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
       </motion.section> : null; })}</div></section>
     <section className="products-benefits px-4 py-10 sm:px-6"><div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
-      {benefits.map(({ icon: Icon, title, text }) => <motion.div whileHover={{ y: -3 }} key={title} 
+      {benefits.map(({ icon: Icon, title, text }) => <div key={title} 
       className="products-benefit-card flex items-start gap-4 rounded-2xl p-5"><span 
       className="products-benefit-card__icon grid h-11 w-11 shrink-0 place-items-center rounded-xl"><Icon /></span><div>
-        <h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-5">{text}</p></div></motion.div>)}</div>
+        <h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-5">{text}</p></div></div>)}</div>
         </section>
-  
- <div className="products-bulk w-full px-6 py-5 md:px-8 md:py-6 flex flex-col md:flex-row items-center gap-5 md:gap-6 shadow-lg">
-
-  {/* Icon */}
-  <div className="products-bulk__icon flex-shrink-0 w-14 h-14 rounded-full flex items-center justify-center">
-    <FaBoxes className="text-2xl" />
-  </div>
-
-  {/* Content */}
-  <div className="flex-1 text-center md:text-left">
-    <h3 className="text-lg md:text-xl font-extrabold">
-      Need to order in bulk?
-    </h3>
-
-    <p className="mt-1 text-sm md:text-base font-extrabold">
-      Get competitive pricing and dedicated support for wholesale and bulk orders.
-    </p>
-  </div>
-
-  {/* Button */}
-  <button
-    onClick={() => navigate("/b2b")}
-    className="flex-shrink-0 inline-flex items-center justify-center gap-2
-               px-5 py-2.5 rounded-lg
-               products-bulk__button
-               font-semibold text-sm
-               hover:bg-gray-100
-               transition-all duration-200
-               hover:shadow-md
-               active:scale-95"
-               h-50
-  >
-    Explore NilB2B
-    <span>→</span>
-  </button>
-
-</div>
   </main>;
 };
 

@@ -5,16 +5,17 @@ import {
   useMemo,
   useState,
 } from "react";
+import { convertToUsd } from "../utils/currencyFormatter";
 
-const CartContext = createContext(null);
 const B2BCartContext = createContext(null);
+const CartContext = createContext(null);
 
-const CART_STORAGE_KEY = "nilnovaz-cart";
 const STORAGE_KEY = "nilnovaz-b2b-cart";
+const STOREFRONT_STORAGE_KEY = "nilnovaz-storefront-cart";
 
-const readCustomerCart = () => {
+const readStorefrontCart = () => {
   try {
-    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    const saved = localStorage.getItem(STOREFRONT_STORAGE_KEY);
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);
@@ -25,10 +26,10 @@ const readCustomerCart = () => {
 };
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(() => readCustomerCart());
+  const [items, setItems] = useState(() => readStorefrontCart());
 
   useEffect(() => {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    localStorage.setItem(STOREFRONT_STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
   const addItem = (product, quantity = 1) => {
@@ -67,24 +68,32 @@ export function CartProvider({ children }) {
   };
 
   const clearCart = () => setItems([]);
-  const subtotal = items.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity,
-    0
+  const itemCount = useMemo(
+    () => items.reduce((count, item) => count + item.quantity, 0),
+    [items]
+  );
+  const subtotal = useMemo(
+    () =>
+      items.reduce(
+        (sum, item) =>
+          sum + convertToUsd(Number(item.price), item.currency) * item.quantity,
+        0
+      ),
+    [items]
   );
   const tax = subtotal * 0.05;
-  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   const value = {
     items,
-    addItem,
-    updateQuantity,
-    removeItem,
-    clearCart,
     itemCount,
     subtotal,
     tax,
     total: subtotal + tax,
     isEmpty: items.length === 0,
+    addItem,
+    updateQuantity,
+    removeItem,
+    clearCart,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

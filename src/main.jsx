@@ -2,6 +2,7 @@
 // StrictMode helps detect potential problems in your React app during development.
 // It only affects development mode and does NOT appear in the production build.
 import { StrictMode } from 'react'
+import { MotionConfig } from 'framer-motion'
 
 // Import the createRoot() function from React DOM.
 // This function creates the root where the React application will be rendered.
@@ -24,9 +25,11 @@ createRoot(document.getElementById('root')).render(
   // Wrap the App component in StrictMode.
   // This checks for common mistakes and gives helpful warnings while developing.
   <StrictMode>
-    <AuthProvider>
-      {/* Render the App component inside the root element. */}
-      <App />
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        {/* Render the App component inside the root element. */}
+        <App />
+      </AuthProvider>
+    </MotionConfig>
   </StrictMode>
 )

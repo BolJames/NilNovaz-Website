@@ -7,7 +7,9 @@ import {
   FaMobileAlt,
   FaFileInvoiceDollar,
   FaLock,
+  FaMoneyBillWave,
 } from "react-icons/fa";
+import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
 
 const cartItems = [
   {
@@ -354,6 +356,34 @@ export default function Payment() {
                     </div>
                   </label>
 
+                  {/* Cash on Delivery */}
+                  <label
+                    className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
+                      paymentMethod === "cash-on-delivery"
+                        ? "border-cyan-500 bg-cyan-50"
+                        : "border-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="cash-on-delivery"
+                      checked={paymentMethod === "cash-on-delivery"}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                    />
+
+                    <FaMoneyBillWave className="text-cyan-600" />
+
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        Cash on Delivery
+                      </p>
+                      <p className="text-sm text-slate-500">
+                        Pay when your business order arrives.
+                      </p>
+                    </div>
+                  </label>
+
                   {/* Invoice */}
                   <label
                     className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
@@ -479,7 +509,7 @@ export default function Payment() {
                     </div>
 
                     <p className="font-semibold text-slate-900">
-                      ₹{(item.price * item.quantity).toLocaleString()}
+                      {formatLocalizedCurrency(item.price * item.quantity, "INR")}
                     </p>
                   </div>
                 ))}
@@ -492,7 +522,7 @@ export default function Payment() {
 
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
-                  <span>₹{subtotal.toLocaleString()}</span>
+                  <span>{formatLocalizedCurrency(subtotal, "INR")}</span>
                 </div>
 
                 <div className="flex justify-between text-slate-600">
@@ -510,7 +540,7 @@ export default function Payment() {
                 </span>
 
                 <span className="text-2xl font-bold text-cyan-600">
-                  ₹{total.toLocaleString()}
+                  {formatLocalizedCurrency(total, "INR")}
                 </span>
               </div>
 
