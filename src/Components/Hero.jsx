@@ -10,7 +10,7 @@ import { FaArrowRight } from "react-icons/fa";
 // Imports two Font Awesome icons:
 // FaArrowRight -> arrow icon for the "Getting Started" button.
 
-import heroImage from "../assets/office.png";
+import heroImage from "../assets/Office.png";
 // Imports the Hero image from the assets folder.
 // Vite will process this image and provide its correct URL.
 
@@ -523,4 +523,5 @@ const Hero = () => {
 export default Hero;
 // Makes the Hero component available to other files,
 // such as Home.jsx.
+
 
