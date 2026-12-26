@@ -1,15 +1,3 @@
-<<<<<<< HEAD
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  base: process.env.GITHUB_ACTIONS
-    ? `/${process.env.GITHUB_REPOSITORY.split("/")[1]}/`
-    : "/",
-});
-=======
 // Import the defineConfig helper function from Vite.
 // It provides better code completion and validates your configuration.
 import { defineConfig } from "vite";
@@ -41,4 +29,3 @@ export default defineConfig({
   ],    
   base: "/NilNovaz-Website/",
 }); 
->>>>>>> origin/master

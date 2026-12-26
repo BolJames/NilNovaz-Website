@@ -8,12 +8,18 @@ import {
   FaFileInvoiceDollar,
   FaLock,
 <<<<<<< HEAD
+<<<<<<< HEAD
 } from "react-icons/fa";
 =======
   FaMoneyBillWave,
 } from "react-icons/fa";
 import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
 >>>>>>> origin/master
+=======
+  FaMoneyBillWave,
+} from "react-icons/fa";
+import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const cartItems = [
   {
@@ -361,7 +367,10 @@ export default function Payment() {
                   </label>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                   {/* Cash on Delivery */}
                   <label
                     className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
@@ -390,7 +399,10 @@ export default function Payment() {
                     </div>
                   </label>
 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                   {/* Invoice */}
                   <label
                     className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
@@ -517,10 +529,14 @@ export default function Payment() {
 
                     <p className="font-semibold text-slate-900">
 <<<<<<< HEAD
+<<<<<<< HEAD
                       ₹{(item.price * item.quantity).toLocaleString()}
 =======
                       {formatLocalizedCurrency(item.price * item.quantity, "INR")}
 >>>>>>> origin/master
+=======
+                      {formatLocalizedCurrency(item.price * item.quantity, "INR")}
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     </p>
                   </div>
                 ))}
@@ -534,10 +550,14 @@ export default function Payment() {
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
 <<<<<<< HEAD
+<<<<<<< HEAD
                   <span>₹{subtotal.toLocaleString()}</span>
 =======
                   <span>{formatLocalizedCurrency(subtotal, "INR")}</span>
 >>>>>>> origin/master
+=======
+                  <span>{formatLocalizedCurrency(subtotal, "INR")}</span>
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                 </div>
 
                 <div className="flex justify-between text-slate-600">
@@ -556,10 +576,14 @@ export default function Payment() {
 
                 <span className="text-2xl font-bold text-cyan-600">
 <<<<<<< HEAD
+<<<<<<< HEAD
                   ₹{total.toLocaleString()}
 =======
                   {formatLocalizedCurrency(total, "INR")}
 >>>>>>> origin/master
+=======
+                  {formatLocalizedCurrency(total, "INR")}
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                 </span>
               </div>
 

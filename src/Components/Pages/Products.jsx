@@ -2,18 +2,26 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { FaArrowRight, FaCreditCard, FaMagic, FaSearch, FaShieldAlt, FaTag, FaTruck, FaBoxes} from "react-icons/fa";
 =======
 import { FaArrowRight, FaCreditCard, FaMagic, FaSearch, FaShieldAlt, FaTag, FaTruck } from "react-icons/fa";
 >>>>>>> origin/master
+=======
+import { FaArrowRight, FaCreditCard, FaMagic, FaSearch, FaShieldAlt, FaTag, FaTruck } from "react-icons/fa";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 import ProductGrid from "../Products/ProductGrid";
 import ProductFilters from "../Products/ProductFilters";
 import ProductCard from "../Products/ProductCard";
 import * as productService from "../../services/productService";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { convertToUsd } from "../../utils/currencyFormatter";
 >>>>>>> origin/master
+=======
+import { convertToUsd } from "../../utils/currencyFormatter";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const productSections = {
   stationery: { title: "Stationery & office supplies", description: "Thoughtful essentials for your desk, classroom, and next big idea.", matches: (p) => ["Stationery", "Stationary"].includes(p.category) },
@@ -31,18 +39,24 @@ const benefits = [
 const StoreProducts = () => {
   const navigate = useNavigate();
 <<<<<<< HEAD
+<<<<<<< HEAD
   const [searchParams] = useSearchParams();
   const [allProducts, setAllProducts] = useState([]);
   const [displayedProducts, setDisplayedProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get("search") ?? "";
   const [allProducts, setAllProducts] = useState([]);
   const [displayedProducts, setDisplayedProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   const [activeFilters, setActiveFilters] = useState({});
   const [categories, setCategories] = useState([]);
   const [priceRange, setPriceRange] = useState({ min: 0, max: 100000 });
@@ -74,12 +88,17 @@ const StoreProducts = () => {
           filtered = filtered.filter((p) => (activeFilters.availability.includes("comingSoon") && p.comingSoon) || (activeFilters.availability.includes("outOfStock") && !p.available && !p.comingSoon) || (activeFilters.availability.includes("inStock") && p.available && !p.comingSoon));
         } else if (!activeSection) filtered = filtered.filter((p) => p.available && !p.comingSoon);
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (activeFilters.minPrice !== undefined) filtered = filtered.filter((p) => p.price >= activeFilters.minPrice);
         if (activeFilters.maxPrice !== undefined) filtered = filtered.filter((p) => p.price <= activeFilters.maxPrice);
 =======
         if (activeFilters.minPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) >= activeFilters.minPrice);
         if (activeFilters.maxPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) <= activeFilters.maxPrice);
 >>>>>>> origin/master
+=======
+        if (activeFilters.minPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) >= activeFilters.minPrice);
+        if (activeFilters.maxPrice !== undefined) filtered = filtered.filter((p) => convertToUsd(p.price, p.currency) <= activeFilters.maxPrice);
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         if (activeFilters.sortBy) filtered = productService.sortProducts(filtered, activeFilters.sortBy);
         setDisplayedProducts(filtered);
       } catch (error) { console.error("Error applying filters:", error); }
@@ -124,15 +143,21 @@ const StoreProducts = () => {
       className="group mx-auto mt-9 flex max-w-3xl items-center rounded-2xl border border-white/20 bg-white p-2 shadow-2xl shadow-slate-950/25
      transition focus-within:ring-4 focus-within:ring-cyan-300/30"><FaSearch className="ml-3 text-slate-400 transition group-focus-within:text-blue-600" />
 <<<<<<< HEAD
+<<<<<<< HEAD
      <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by product, category, or SKU" 
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
      <input value={searchQuery} onChange={(e) => {
        const nextParams = new URLSearchParams(searchParams);
        if (e.target.value) nextParams.set("search", e.target.value);
        else nextParams.delete("search");
        setSearchParams(nextParams, { replace: true });
      }} placeholder="Search by product, category, or SKU" 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
      className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 sm:text-base" />
      <span className="hidden rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 sm:block">Search</span></motion.label>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} 
@@ -167,10 +192,14 @@ const StoreProducts = () => {
         <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-white/90">Featured picks</h2></div><button onClick={() => navigate("/products")} 
         className="hidden items-center gap-2 text-sm font-bold text-blue-700 sm:flex">View all <FaArrowRight /></button></div>
 <<<<<<< HEAD
+<<<<<<< HEAD
         <div className="grid grid-cols-5 gap-1.5 sm:gap-2 lg:grid-cols-7 lg:gap-3">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
 =======
         <div className="product-card-grid grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
 >>>>>>> origin/master
+=======
+        <div className="product-card-grid grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         index={i} />)}</div></div>
         
     </section>}
@@ -181,6 +210,7 @@ const StoreProducts = () => {
      viewport={{ once: true, margin: "-80px" }} className="scroll-mt-24"><div className="mb-7 flex items-end justify-between gap-4"><div>
       <h2 className="text-2xl font-extrabold text-white/90 tracking-tight sm:text-3xl">{section.title}</h2><p className="mt-2 text-yellow-400 font-extrabold text-2xl">{section.description}</p>
       </div><span className="hidden text-sm font-semibold text-pink-500 sm:block">{products.length} picks</span></div><div 
+<<<<<<< HEAD
 <<<<<<< HEAD
       className="grid grid-cols-5 gap-1.5 sm:gap-2 lg:grid-cols-7 lg:gap-3">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
       </motion.section> : null; })}</div></section>
@@ -228,6 +258,8 @@ const StoreProducts = () => {
 
 </div>
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
       className="product-card-grid grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
       </motion.section> : null; })}</div></section>
     <section className="products-benefits px-4 py-10 sm:px-6"><div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
@@ -236,7 +268,10 @@ const StoreProducts = () => {
       className="products-benefit-card__icon grid h-11 w-11 shrink-0 place-items-center rounded-xl"><Icon /></span><div>
         <h3 className="font-bold">{title}</h3><p className="mt-1 text-sm leading-5">{text}</p></div></div>)}</div>
         </section>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   </main>;
 };
 

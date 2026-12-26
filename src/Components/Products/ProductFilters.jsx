@@ -2,9 +2,13 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaChevronDown, FaSlidersH, FaTimes } from "react-icons/fa";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
 >>>>>>> origin/master
+=======
+import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const sortOptions = [
   { value: "featured", label: "Featured" },
@@ -30,8 +34,11 @@ const ProductFilters = ({ categories = [], priceRange = { min: 0, max: 100000 },
     {activeCount > 0 && <button onClick={reset} className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"><FaTimes /> Reset filters</button>}
   </div>;
 <<<<<<< HEAD
+<<<<<<< HEAD
   return <><button onClick={() => setIsOpen(!isOpen)} className="products-filter-toggle flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-bold"><span className="flex items-center gap-2"><FaSlidersH /> Filters {activeCount > 0 && `(${activeCount})`}</span><FaChevronDown className={isOpen ? "rotate-180 transition-transform" : "transition-transform"} /></button><div className="products-filter-panel hidden rounded-2xl p-5 lg:block"><div className="mb-6 flex items-center gap-2 text-base font-black"><FaSlidersH /> Refine results</div>{content}</div><AnimatePresence>{isOpen && <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="products-filter-panel mt-3 overflow-hidden rounded-2xl p-5 lg:hidden">{content}</motion.div>}</AnimatePresence></>;
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   return <div className="relative">
     <button
       type="button"
@@ -58,15 +65,22 @@ const ProductFilters = ({ categories = [], priceRange = { min: 0, max: 100000 },
       )}
     </AnimatePresence>
   </div>;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 };
 
 const FilterGroup = ({ label, children }) => <div className="border-t border-slate-200 pt-6"><p className="mb-3 text-xs font-extrabold uppercase tracking-[.16em] text-slate-400">{label}</p><div className="space-y-2.5">{children}</div></div>;
 const CheckOption = ({ checked, onChange, label }) => <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-600"><input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 rounded border-slate-300 accent-blue-600" />{label}</label>;
 <<<<<<< HEAD
+<<<<<<< HEAD
 const RangeInput = ({ label, value, min, max, onChange }) => <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-slate-500"><span>{label}</span><span>₹{Number(value).toLocaleString()}</span></span><input type="range" min={min} max={max} value={value} onChange={(e) => onChange(e.target.value)} className="w-full accent-blue-600" /></label>;
 =======
 const RangeInput = ({ label, value, min, max, onChange }) => <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-slate-500"><span>{label}</span><span>{formatLocalizedCurrency(Number(value), "USD")}</span></span><input type="range" min={min} max={max} value={value} onChange={(e) => onChange(e.target.value)} className="w-full accent-blue-600" /></label>;
 >>>>>>> origin/master
+=======
+const RangeInput = ({ label, value, min, max, onChange }) => <label className="block"><span className="mb-2 flex justify-between text-xs font-semibold text-slate-500"><span>{label}</span><span>{formatLocalizedCurrency(Number(value), "USD")}</span></span><input type="range" min={min} max={max} value={value} onChange={(e) => onChange(e.target.value)} className="w-full accent-blue-600" /></label>;
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 export default ProductFilters;

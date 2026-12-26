@@ -10,9 +10,13 @@ const initialForm = {
   details: "",
 };
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 const WHATSAPP_NUMBER = "91662233856";
 >>>>>>> origin/master
+=======
+const WHATSAPP_NUMBER = "91662233856";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 export default function SoftwareDevelopmentRequest() {
   const [form, setForm] = useState(initialForm);
@@ -26,7 +30,10 @@ export default function SoftwareDevelopmentRequest() {
   const handleSubmit = (event) => {
     event.preventDefault();
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
     const message = [
       "Software development request",
@@ -43,7 +50,10 @@ export default function SoftwareDevelopmentRequest() {
       "_blank",
       "noopener,noreferrer"
     );
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     setSubmitted(true);
   };
 
@@ -76,12 +86,17 @@ export default function SoftwareDevelopmentRequest() {
           <label>Estimated budget<input name="budget" value={form.budget} onChange={handleChange} placeholder="Optional" /></label>
           <label>Project details<textarea name="details" value={form.details} onChange={handleChange} required rows="6" placeholder="What should we build for you?" /></label>
 <<<<<<< HEAD
+<<<<<<< HEAD
           {submitted && <p className="request-form__success"><FaCheckCircle /> Request received. Our team will contact you soon.</p>}
           <button type="submit">Send request <FaArrowRight /></button>
 =======
           {submitted && <p className="request-form__success"><FaCheckCircle /> Your request is ready in WhatsApp. Send the message there to complete your request.</p>}
           <button type="submit">Continue to WhatsApp <FaArrowRight /></button>
 >>>>>>> origin/master
+=======
+          {submitted && <p className="request-form__success"><FaCheckCircle /> Your request is ready in WhatsApp. Send the message there to complete your request.</p>}
+          <button type="submit">Continue to WhatsApp <FaArrowRight /></button>
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         </form>
       </div>
     </section>

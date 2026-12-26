@@ -110,10 +110,14 @@ export default function TechNews() {
               <article
                 key={item.id}
 <<<<<<< HEAD
+<<<<<<< HEAD
                 className="group rounded-2xl bg-white p-6 shadow-sm transition hover:shadow-lg md:p-8"
 =======
                 className="group rounded-2xl bg-white p-6 shadow-sm md:p-8"
 >>>>>>> origin/master
+=======
+                className="group rounded-2xl bg-white p-6 shadow-sm md:p-8"
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
               >
 
                 <div className="flex flex-col gap-6 md:flex-row md:items-center">

@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 // ============================================================
 // TECH PRODUCTS SHOWCASE
 // ============================================================
@@ -17,6 +18,8 @@ const TechProductShowcase = () => {
   const [comingSoonProducts, setComingSoonProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowRight, FaLock, FaStar } from "react-icons/fa";
@@ -29,11 +32,15 @@ export default function TechProductShowcase() {
   const [comingSoonProducts, setComingSoonProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
   useEffect(() => {
     const loadProducts = async () => {
       try {
+<<<<<<< HEAD
 <<<<<<< HEAD
         setIsLoading(true);
         const products = await productService.getComingSoonProducts();
@@ -41,12 +48,17 @@ export default function TechProductShowcase() {
       } catch (error) {
         console.error("Error loading products:", error);
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         const products = await productService.getComingSoonProducts();
         setComingSoonProducts(products.slice(0, 5));
       } catch (error) {
         console.error("Error loading products:", error);
         setLoadError("Upcoming products are unavailable right now.");
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
       } finally {
         setIsLoading(false);
       }
@@ -56,6 +68,7 @@ export default function TechProductShowcase() {
   }, []);
 
   return (
+<<<<<<< HEAD
 <<<<<<< HEAD
     <section className="future-tech-section relative py-20 md:py-28 px-6 md:px-10 lg:px-16 overflow-hidden">
       {/* Background Elements */}
@@ -181,6 +194,8 @@ export default function TechProductShowcase() {
                     <p className="text-gray-400 text-xs mb-1">Expected Price</p>
                     <p className="text-2xl font-bold text-cyan-300">
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     <section className="future-tech-section relative overflow-hidden px-5 py-16 sm:px-8 sm:py-20 lg:px-16">
       <div className="pointer-events-none absolute inset-0 opacity-10">
         <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-500 blur-3xl" />
@@ -240,12 +255,16 @@ export default function TechProductShowcase() {
                   <div className="mt-auto">
                     <p className="mb-1 text-xs text-slate-400">Expected price</p>
                     <p className="text-xl font-bold text-cyan-200">
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                       {formatLocalizedCurrency(product.price, product.currency)}
                     </p>
                   </div>
                 </div>
 
+<<<<<<< HEAD
 <<<<<<< HEAD
                 {/* Button */}
                 <motion.button
@@ -316,6 +335,8 @@ export default function TechProductShowcase() {
 
 export default TechProductShowcase;
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                 <button type="button" disabled className="mt-5 min-h-11 w-full rounded-xl border border-cyan-300/20 bg-cyan-300/10 font-semibold text-cyan-100/75">
                   Coming soon
                 </button>
@@ -342,4 +363,7 @@ export default TechProductShowcase;
     </section>
   );
 }
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f

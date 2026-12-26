@@ -52,6 +52,7 @@ export default function AccountMenu({ onNavigate }) {
   )}
 
   {!isAuthenticated && (
+<<<<<<< HEAD
     <span className="text-sm font-bold">
       Create account
     </span>
@@ -138,6 +139,8 @@ console.log("AccountMenu authentication:", {
       {user?.fullName || "Account"}
     </span>
   ) : (
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     <span className="text-sm font-bold">
       Create account
     </span>

@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { FaTrash, FaShoppingBag, FaArrowRight, FaMinus, FaPlus } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
 =======
 import {
@@ -21,6 +22,9 @@ import {
   formatLocalizedCurrency,
 } from "../../utils/currencyFormatter";
 >>>>>>> origin/master
+=======
+import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -67,16 +71,22 @@ const Cart = () => {
           className="mb-12"
         >
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
           <h1 className="text-4xl font-extrabold text-white mb-2">
             Shopping Cart
           </h1>
           <p className="text-gray-400">
+<<<<<<< HEAD
 =======
           <h1 className="text-4xl font-extrabold text-center text-white mb-2">
             Shopping Cart
           </h1>
           <p className="text-gray-400 text-center">
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             {items.length} item{items.length !== 1 ? "s" : ""} in your cart
           </p>
         </motion.div>
@@ -193,16 +203,22 @@ const Cart = () => {
                   <span>Delivery</span>
                   <span>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     {subtotal > 500 ? (
                       <span className="text-green-400">Free</span>
                     ) : (
                       "₹99"
+<<<<<<< HEAD
 =======
                     {subtotal > convertToUsd(500, "INR") ? (
                       <span className="text-green-400">Free</span>
                     ) : (
                       formatLocalizedCurrency(99, "INR")
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     )}
                   </span>
                 </div>
@@ -298,10 +314,14 @@ const Cart = () => {
               {/* Info */}
               <div className="bg-cyan-500/10 border border-cyan-400/20 rounded-lg p-3 text-xs text-gray-400 text-center">
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ✓ Free delivery on orders above ₹500
 =======
                 ✓ Free delivery on orders above {formatLocalizedCurrency(500, "INR")}
 >>>>>>> origin/master
+=======
+                ✓ Free delivery on orders above ₹500
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
               </div>
             </div>
           </div>

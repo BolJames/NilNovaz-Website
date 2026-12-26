@@ -111,10 +111,14 @@ export default function Blogs() {
               <article
                 key={blog.id}
 <<<<<<< HEAD
+<<<<<<< HEAD
                 className="overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
 =======
                 className="overflow-hidden rounded-2xl bg-white shadow-sm"
 >>>>>>> origin/master
+=======
+                className="overflow-hidden rounded-2xl bg-white shadow-sm"
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
               >
 
                 {/* Image Placeholder */}

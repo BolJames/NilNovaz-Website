@@ -109,10 +109,14 @@ export default function RegisterPage() {
                 <li>• Global Opportunities</li>
                 <li>• Careers</li>
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <li>• NilB2B</li>
 =======
                 <li>• Technology products</li>
 >>>>>>> origin/master
+=======
+                <li>• Technology products</li>
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
               </ul>
             </div>
           </div>

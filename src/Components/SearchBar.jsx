@@ -104,6 +104,7 @@ function SearchBar() {
         </motion.button>
 
       </form>
+<<<<<<< HEAD
     </motion.div>
   );
 }
@@ -210,6 +211,8 @@ function SearchBar() {
         </motion.button>
 
       </div>
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     </motion.div>
   );
 }

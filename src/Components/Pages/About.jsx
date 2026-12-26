@@ -5,9 +5,12 @@ import { FaArrowRight, FaCheckCircle, FaBullseye, FaEye, FaLightbulb } from "rea
 // FRAMER MOTION IMPORTS
 // Used for animated section entrance and card effects.
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { motion, useScroll, useTransform } from "framer-motion";
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 // ASSET IMPORTS
 // Local image used in the About section layout.
@@ -16,6 +19,7 @@ import teamImage from "../../assets/Teams.jpeg";
 // ABOUT COMPONENT
 // Renders the company overview, mission, vision and values.
 const About = () => {
+<<<<<<< HEAD
 <<<<<<< HEAD
   // Setup scroll-based motion values for future animated effects.
   const { scrollYProgress } = useScroll();
@@ -34,6 +38,11 @@ const About = () => {
       <section
         id="about"
 >>>>>>> origin/master
+=======
+  return (
+      <section
+        id="about"
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         className="
           relative
           overflow-hidden
@@ -52,6 +61,7 @@ const About = () => {
       >
         <div className="max-w-[1600px] mx-auto px-8 lg:px-16">
 <<<<<<< HEAD
+<<<<<<< HEAD
           <motion.div
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,6 +72,9 @@ const About = () => {
 =======
           <div className="text-center mb-16">
 >>>>>>> origin/master
+=======
+          <div className="text-center mb-16">
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             <p className="text-blue-600 font-extrabold text-4xl uppercase tracking-widest">
               About Us
             </p>
@@ -71,6 +84,7 @@ const About = () => {
             <p className="text-white/90 mt-6 font-extrabold max-w-3xl mx-auto leading-8">
               NilNovaz Technologies is a technology company committed to transforming businesses, empowering individuals, and creating innovative digital solutions through software development, technology education, tech products, and global opportunities.
             </p>
+<<<<<<< HEAD
 <<<<<<< HEAD
           </motion.div>
 
@@ -86,6 +100,11 @@ const About = () => {
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 >>>>>>> origin/master
+=======
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             <div>
               <img
                 src={teamImage}
@@ -121,6 +140,7 @@ const About = () => {
               </div>
             </div>
 <<<<<<< HEAD
+<<<<<<< HEAD
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-5 mt-24">
@@ -131,12 +151,17 @@ const About = () => {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="reference-card bg-red-500 rounded-2xl p-8 shadow hover:shadow-xl transition"
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
           </div>
 
           <div className="grid md:grid-cols-3 gap-5 mt-24">
             <div
               className="reference-card rounded-2xl p-8"
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             >
               <div className="reference-card__header">
               <div className="reference-card__icon w-16 h-16 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5">
@@ -149,6 +174,7 @@ const About = () => {
               </p>
               <div className="reference-card__footer"><span className="reference-card__meta">Our purpose</span><span className="reference-card__cta">Mission <FaArrowRight /></span></div>
 <<<<<<< HEAD
+<<<<<<< HEAD
             </motion.div>
 
             <motion.div
@@ -158,11 +184,16 @@ const About = () => {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="reference-card bg-red-500 rounded-2xl p-8 shadow hover:shadow-xl transition"
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             </div>
 
             <div
               className="reference-card rounded-2xl p-8"
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             >
               <div className="reference-card__header">
               <div className="reference-card__icon w-16 h-16 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5">
@@ -175,6 +206,7 @@ const About = () => {
               </p>
               <div className="reference-card__footer"><span className="reference-card__meta">Our direction</span><span className="reference-card__cta">Vision <FaArrowRight /></span></div>
 <<<<<<< HEAD
+<<<<<<< HEAD
             </motion.div>
 
             <motion.div
@@ -184,11 +216,16 @@ const About = () => {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="reference-card bg-red-500 rounded-2xl p-8 shadow hover:shadow-xl transition"
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             </div>
 
             <div
               className="reference-card rounded-2xl p-8"
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             >
               <div className="reference-card__header">
               <div className="reference-card__icon w-16 h-16 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5">
@@ -210,16 +247,22 @@ const About = () => {
               </ul>
               <div className="reference-card__footer"><span className="reference-card__meta">How we work</span><span className="reference-card__cta">Values <FaArrowRight /></span></div>
 <<<<<<< HEAD
+<<<<<<< HEAD
             </motion.div>
           </div>
         </div>
       </motion.section>
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             </div>
           </div>
         </div>
       </section>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   
   );
 };

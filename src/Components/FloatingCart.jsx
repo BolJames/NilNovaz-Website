@@ -15,10 +15,14 @@ const FloatingCart = () => {
       animate={{ scale: [0.6, 1.15, 1], y: [12, -4, 0] }}
       transition={{ duration: 0.35, ease: "easeOut" }}
 <<<<<<< HEAD
+<<<<<<< HEAD
       className="fixed bottom-6 right-6 z-[100]"
 =======
       className="fixed bottom-24 right-6 z-[100]"
 >>>>>>> origin/master
+=======
+      className="fixed bottom-24 right-6 z-[100]"
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     >
       <Link
         to="/products/cart"

@@ -3,14 +3,8 @@
 :root {
   color-scheme: dark;
   font-family: Inter, "Segoe UI", sans-serif;
-<<<<<<< HEAD
-}
-h1{
-  color: red;
-=======
   font-synthesis: none;
   text-rendering: optimizeLegibility;
->>>>>>> origin/master
 }
 
 html {
@@ -19,13 +13,8 @@ html {
 
 body {
   margin: 0;
-<<<<<<< HEAD
-  color: #0f172a;
-
-=======
   color: #eaf3ff;
   background: #050b18;
->>>>>>> origin/master
 }
 
 ::selection {
@@ -62,8 +51,6 @@ body {
   animation: fade-up 0.8s ease-out both;
 }
 
-<<<<<<< HEAD
-=======
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -75,4 +62,3 @@ body {
   }
 }
 
->>>>>>> origin/master

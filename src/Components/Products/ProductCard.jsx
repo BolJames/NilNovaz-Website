@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 import { motion } from "framer-motion";
 import { FaCheck, FaEye, FaShoppingBag, FaStar } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import { calculateDiscount, formatLocalizedCurrency } from "../../utils/currencyFormatter";
 
 const ProductCard = ({ product, index = 0 }) => {
+<<<<<<< HEAD
 =======
 import { FaCheck, FaShoppingBag, FaStar } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
@@ -14,6 +18,8 @@ import { calculateDiscount, formatLocalizedCurrency } from "../../utils/currency
 
 const ProductCard = ({ product }) => {
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   const { addItem } = useCart();
   const [isAdding, setIsAdding] = useState(false);
   const discount = calculateDiscount(product.originalPrice, product.price);
@@ -31,6 +37,9 @@ const ProductCard = ({ product }) => {
 
   return (
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     <motion.article initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2) }} whileHover={{ y: -4 }} className="group h-full bg-[oklch(70.2%_0.183_293.541)]">
       <Link to={`/products/${product.slug}`} className="block h-full overflow-hidden rounded-lg border border-slate-200 bg-[oklch(90.1%_0.058_230.902)] shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-200/80 sm:rounded-xl lg:rounded-2xl">
         <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-slate-100 to-blue-50 p-1.5 sm:p-2 lg:p-3">
@@ -49,6 +58,7 @@ const ProductCard = ({ product }) => {
         </div>
       </Link>
     </motion.article>
+<<<<<<< HEAD
 =======
     <article className="product-card h-full">
       <Link to={`/products/${product.slug}`} className="block h-full overflow-hidden rounded-lg border border-slate-200 bg-[oklch(90.1%_0.058_230.902)] shadow-sm sm:rounded-xl lg:rounded-2xl">
@@ -68,6 +78,8 @@ const ProductCard = ({ product }) => {
       </Link>
     </article>
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   );
 };
 

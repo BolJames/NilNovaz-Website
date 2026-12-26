@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // FRAMER MOTION IMPORTS
 // Provides animation utilities for the page.
 import { motion, scale, useScroll, useTransform } from "framer-motion";
@@ -20,6 +21,8 @@ import { useNavigate } from "react-router-dom";
 
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 // PROGRAM DATA
 // Defines each education program displayed in the grid.
 const programs = [
@@ -104,6 +107,7 @@ const programs = [
 ];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // ANIMATION VARIANTS
 // Controls the staggered entrance of program cards.
 const containerVariants = {
@@ -144,11 +148,17 @@ const Education = () => {
 // Displays the education programs and learning offerings.
 const Education = () => {
 >>>>>>> origin/master
+=======
+// EDUCATION COMPONENT
+// Displays the education programs and learning offerings.
+const Education = () => {
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   // Setup scroll-based motion values for future use.
   //const { scrollYProgress } = useScroll();
   //const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
   //const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   return ( 
    
@@ -297,6 +307,8 @@ const Education = () => {
         </motion.section>
     
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   return (
     <section
       id="education"
@@ -359,7 +371,10 @@ const Education = () => {
         </div>
       </div>
     </section>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   );
 };
 

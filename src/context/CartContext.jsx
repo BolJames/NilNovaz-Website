@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 const CartContext = createContext(null);
 const B2BCartContext = createContext(null);
@@ -17,6 +18,8 @@ const readCustomerCart = () => {
   try {
     const saved = localStorage.getItem(CART_STORAGE_KEY);
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 import { convertToUsd } from "../utils/currencyFormatter";
 
 const B2BCartContext = createContext(null);
@@ -28,7 +31,10 @@ const STOREFRONT_STORAGE_KEY = "nilnovaz-storefront-cart";
 const readStorefrontCart = () => {
   try {
     const saved = localStorage.getItem(STOREFRONT_STORAGE_KEY);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     if (!saved) return [];
 
     const parsed = JSON.parse(saved);
@@ -40,16 +46,22 @@ const readStorefrontCart = () => {
 
 export function CartProvider({ children }) {
 <<<<<<< HEAD
+<<<<<<< HEAD
   const [items, setItems] = useState(() => readCustomerCart());
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   const [items, setItems] = useState(() => readStorefrontCart());
 
   useEffect(() => {
     localStorage.setItem(STOREFRONT_STORAGE_KEY, JSON.stringify(items));
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   }, [items]);
 
   const addItem = (product, quantity = 1) => {
@@ -89,6 +101,7 @@ export function CartProvider({ children }) {
 
   const clearCart = () => setItems([]);
 <<<<<<< HEAD
+<<<<<<< HEAD
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
     0
@@ -103,6 +116,8 @@ export function CartProvider({ children }) {
     removeItem,
     clearCart,
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   const itemCount = useMemo(
     () => items.reduce((count, item) => count + item.quantity, 0),
     [items]
@@ -120,19 +135,28 @@ export function CartProvider({ children }) {
 
   const value = {
     items,
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     itemCount,
     subtotal,
     tax,
     total: subtotal + tax,
     isEmpty: items.length === 0,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     addItem,
     updateQuantity,
     removeItem,
     clearCart,
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

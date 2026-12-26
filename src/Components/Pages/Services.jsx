@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 ﻿// ICON IMPORTS
 // React Icons provides the icons used for each service card.
 import { FaCode, FaLaptopCode, FaGraduationCap, FaGlobe, FaArrowRight } from "react-icons/fa";
@@ -10,16 +11,22 @@ import { motion, useScroll, useTransform } from "framer-motion";
 // SERVICES DATA
 // Each object defines one service card rendered in the Services section.
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 import { FaArrowRight, FaCode, FaGlobe, FaGraduationCap, FaLaptopCode } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Carousel from "../Carousel";
 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 const services = [
   {
     id: 1,
     title: "Software Development",
     icon: <FaCode size={30} />,
+<<<<<<< HEAD
 <<<<<<< HEAD
     description:
       "We build modern, scalable and secure software solutions for startups, businesses and organizations.",
@@ -28,11 +35,16 @@ const services = [
     description: "We build modern, scalable and secure software solutions for startups, businesses and organizations.",
     path: "/services/software-development",
 >>>>>>> origin/master
+=======
+    description: "We build modern, scalable and secure software solutions for startups, businesses and organizations.",
+    path: "/services/software-development",
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   },
   {
     id: 2,
     title: "Tech Products",
     icon: <FaLaptopCode size={30} />,
+<<<<<<< HEAD
 <<<<<<< HEAD
     description:
       "Providing quality technology products, stationaries and digital solutions for individuals, schools and businesses.",
@@ -43,10 +55,16 @@ const services = [
     path: "/products",
   },
 >>>>>>> origin/master
+=======
+    description: "Providing quality technology products, stationeries and digital solutions for individuals, schools and businesses.",
+    path: "/products",
+  },
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   {
     id: 3,
     title: "Tech Education",
     icon: <FaGraduationCap size={30} />,
+<<<<<<< HEAD
 <<<<<<< HEAD
     description:
       "Empowering learners with practical technology skills through training, workshops and mentorship.",
@@ -57,10 +75,16 @@ const services = [
     path: "/education",
   },
 >>>>>>> origin/master
+=======
+    description: "Empowering learners with practical technology skills through training, workshops and mentorship.",
+    path: "/education",
+  },
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   {
     id: 4,
     title: "Global Opportunities",
     icon: <FaGlobe size={30} />,
+<<<<<<< HEAD
 <<<<<<< HEAD
     description:
       "Helping students and professionals access international education, scholarships and career opportunities.",
@@ -71,10 +95,16 @@ const services = [
     path: "/opportunities/careers",
   },
 >>>>>>> origin/master
+=======
+    description: "Helping students and professionals access international education, scholarships and career opportunities.",
+    path: "/opportunities/careers",
+  },
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   {
     id: 5,
     title: "Media and Studios",
     icon: <FaGlobe size={30} />,
+<<<<<<< HEAD
 <<<<<<< HEAD
     description:
       "Content creation for societal impact and empowering young people with media passions.",
@@ -250,6 +280,8 @@ const Services = () => {
 
 export default Services;
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     description: "Content creation for societal impact and empowering young people with media passions.",
   },
 ];
@@ -295,4 +327,7 @@ export default function Services() {
     </section>
   );
 }
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f

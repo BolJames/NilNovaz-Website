@@ -35,6 +35,7 @@ const currencyToUsd = {
 };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 const countryCurrencies = {
   KE: "KES",
   GH: "GHS",
@@ -86,6 +87,8 @@ export const formatLocalizedCurrency = (amount, sourceCurrency = "USD") => {
 
   return formatCurrency(convertedAmount, targetCurrency);
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 export const getLocationCurrency = () => "USD";
 
 export const convertToUsd = (amount, sourceCurrency = "USD") => {
@@ -97,12 +100,16 @@ export const formatLocalizedCurrency = (amount, sourceCurrency = "USD") => {
   if (!amount && amount !== 0) return "";
 
   return formatCurrency(convertToUsd(amount, sourceCurrency), "USD");
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 };
 
 /**
  * Formats a price value with currency symbol
  * @param {number} amount - The price amount
+<<<<<<< HEAD
 <<<<<<< HEAD
  * @param {string} currency - Currency code (default: INR)
  * @returns {string} Formatted currency string
@@ -113,6 +120,8 @@ export const formatCurrency = (amount, currency = "INR") => {
   try {
     const format = currencyFormats[currency] || currencyFormats.INR;
 =======
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
  * @param {string} currency - Currency code (default: USD)
  * @returns {string} Formatted currency string
  */
@@ -121,7 +130,10 @@ export const formatCurrency = (amount, currency = "USD") => {
 
   try {
     const format = currencyFormats[currency] || currencyFormats.USD;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     const formatter = new Intl.NumberFormat(format.locale, {
       style: "currency",
       currency: format.currency,
@@ -132,12 +144,17 @@ export const formatCurrency = (amount, currency = "USD") => {
   } catch (error) {
     // Fallback if locale is not supported
 <<<<<<< HEAD
+<<<<<<< HEAD
     const symbol = currencySymbols[currency] || "₹";
     return `${symbol}${amount.toLocaleString("en-IN")}`;
 =======
     const symbol = currencySymbols[currency] || "$";
     return `${symbol}${amount.toLocaleString("en-US")}`;
 >>>>>>> origin/master
+=======
+    const symbol = currencySymbols[currency] || "$";
+    return `${symbol}${amount.toLocaleString("en-US")}`;
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   }
 };
 
@@ -147,12 +164,17 @@ export const formatCurrency = (amount, currency = "USD") => {
  * @returns {string} Currency symbol
  */
 <<<<<<< HEAD
+<<<<<<< HEAD
 export const getCurrencySymbol = (currency = "INR") => {
   return currencySymbols[currency] || "₹";
 =======
 export const getCurrencySymbol = (currency = "USD") => {
   return currencySymbols[currency] || "$";
 >>>>>>> origin/master
+=======
+export const getCurrencySymbol = (currency = "USD") => {
+  return currencySymbols[currency] || "$";
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 };
 
 /**
@@ -163,6 +185,7 @@ export const getCurrencySymbol = (currency = "USD") => {
  * @returns {string} Formatted amount string
  */
 <<<<<<< HEAD
+<<<<<<< HEAD
 export const formatPrice = (amount, currency = "INR") => {
   if (!amount && amount !== 0) return "";
   return amount.toLocaleString("en-IN", {
@@ -171,6 +194,11 @@ export const formatPrice = (amount, currency = "USD") => {
   if (!amount && amount !== 0) return "";
   return amount.toLocaleString("en-US", {
 >>>>>>> origin/master
+=======
+export const formatPrice = (amount, currency = "USD") => {
+  if (!amount && amount !== 0) return "";
+  return amount.toLocaleString("en-US", {
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
@@ -208,10 +236,14 @@ export const formatPriceWithDiscount = (
   currentPrice,
   originalPrice,
 <<<<<<< HEAD
+<<<<<<< HEAD
   currency = "INR"
 =======
   currency = "USD"
 >>>>>>> origin/master
+=======
+  currency = "USD"
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 ) => {
   const discount = calculateDiscount(originalPrice, currentPrice);
   return {

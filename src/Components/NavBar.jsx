@@ -23,9 +23,12 @@ const navLinks = [
   { name: "About", path: "/about" },
   { name: "Contacts", path: "/contacts" },
 <<<<<<< HEAD
+<<<<<<< HEAD
     { name: "NilB2B", path: "/b2b" },
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 ];
 
 const exploreItems = [
@@ -33,6 +36,7 @@ const exploreItems = [
     title: "Digital Software Services",
     items: [
       { name: "Nilstore", path: "/products" },
+<<<<<<< HEAD
 <<<<<<< HEAD
       { name: "NilB2B", path: "/b2b" },
       {
@@ -42,6 +46,8 @@ const exploreItems = [
       },
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     ],
   },
 
@@ -88,6 +94,7 @@ const exploreItems = [
   },
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   {
     title: "Media & Insights",
     items: [
@@ -104,6 +111,8 @@ const exploreItems = [
   },
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
   {
     title: "Opportunities",
@@ -482,10 +491,14 @@ function NavBar() {
     // Nil2Go:
     //
 <<<<<<< HEAD
+<<<<<<< HEAD
     // https://boljames.github.io/CapitaScope/
 =======
     // External items can be opened in a separate tab.
 >>>>>>> origin/master
+=======
+    // External items can be opened in a separate tab.
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     //
     // Those links have:
     //
@@ -540,9 +553,13 @@ function NavBar() {
     <nav
       className="
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         site-navbar
 >>>>>>> origin/master
+=======
+        site-navbar
+>>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         relative
         z-50
         bg-[#04113a]
