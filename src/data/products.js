@@ -558,8 +558,6 @@ const products = [
     available: true,
     comingSoon: false,
   },
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 
    {
@@ -651,10 +649,6 @@ const products = [
     comingSoon: false,
   },
 
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   // ============================================================
   // STATIONERY - SCHOOL SUPPLIES
   // ============================================================
@@ -759,8 +753,6 @@ const products = [
     available: true,
     comingSoon: false,
   },
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 
     {
@@ -807,10 +799,6 @@ const products = [
     comingSoon: false,
   },
 
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   // ============================================================
   // TECHNOLOGY - COMPUTERS (COMING SOON)
   // ============================================================
@@ -1506,8 +1494,6 @@ const products = [
     available: true,
     comingSoon: false,
   },
-<<<<<<< HEAD
-<<<<<<< HEAD
 
 
 
@@ -1571,10 +1557,6 @@ const products = [
     comingSoon: false,
   },
 
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 ];
 
 export default products;

@@ -7,19 +7,7 @@ import {
   FaMobileAlt,
   FaFileInvoiceDollar,
   FaLock,
-<<<<<<< HEAD
-<<<<<<< HEAD
 } from "react-icons/fa";
-=======
-  FaMoneyBillWave,
-} from "react-icons/fa";
-import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
->>>>>>> origin/master
-=======
-  FaMoneyBillWave,
-} from "react-icons/fa";
-import { formatLocalizedCurrency } from "../../../utils/currencyFormatter";
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const cartItems = [
   {
@@ -366,43 +354,6 @@ export default function Payment() {
                     </div>
                   </label>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
-                  {/* Cash on Delivery */}
-                  <label
-                    className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
-                      paymentMethod === "cash-on-delivery"
-                        ? "border-cyan-500 bg-cyan-50"
-                        : "border-slate-200 hover:bg-slate-50"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      value="cash-on-delivery"
-                      checked={paymentMethod === "cash-on-delivery"}
-                      onChange={(e) => setPaymentMethod(e.target.value)}
-                    />
-
-                    <FaMoneyBillWave className="text-cyan-600" />
-
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        Cash on Delivery
-                      </p>
-                      <p className="text-sm text-slate-500">
-                        Pay when your business order arrives.
-                      </p>
-                    </div>
-                  </label>
-
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                   {/* Invoice */}
                   <label
                     className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
@@ -528,15 +479,7 @@ export default function Payment() {
                     </div>
 
                     <p className="font-semibold text-slate-900">
-<<<<<<< HEAD
-<<<<<<< HEAD
                       ₹{(item.price * item.quantity).toLocaleString()}
-=======
-                      {formatLocalizedCurrency(item.price * item.quantity, "INR")}
->>>>>>> origin/master
-=======
-                      {formatLocalizedCurrency(item.price * item.quantity, "INR")}
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     </p>
                   </div>
                 ))}
@@ -549,15 +492,7 @@ export default function Payment() {
 
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
-<<<<<<< HEAD
-<<<<<<< HEAD
                   <span>₹{subtotal.toLocaleString()}</span>
-=======
-                  <span>{formatLocalizedCurrency(subtotal, "INR")}</span>
->>>>>>> origin/master
-=======
-                  <span>{formatLocalizedCurrency(subtotal, "INR")}</span>
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                 </div>
 
                 <div className="flex justify-between text-slate-600">
@@ -575,15 +510,7 @@ export default function Payment() {
                 </span>
 
                 <span className="text-2xl font-bold text-cyan-600">
-<<<<<<< HEAD
-<<<<<<< HEAD
                   ₹{total.toLocaleString()}
-=======
-                  {formatLocalizedCurrency(total, "INR")}
->>>>>>> origin/master
-=======
-                  {formatLocalizedCurrency(total, "INR")}
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                 </span>
               </div>
 

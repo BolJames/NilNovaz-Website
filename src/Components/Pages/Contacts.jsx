@@ -12,14 +12,12 @@ import {
 
 // FRAMER MOTION IMPORTS
 // Provides page section entrance animations.
-import { motion } from "framer-motion";
-
 // CONTACT COMPONENT
 // Displays company contact details, social links, and a contact form.
 function Contact() {
   return (
    
-        <div className="relative
+    <div className="relative
     overflow-hidden
     border
     border-cyan-400/30
@@ -33,40 +31,25 @@ function Contact() {
     pt-20
     pb-24
     ">
-          <div className="max-w-[1600px] mx-auto px-8 lg:px-16">
+          <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-16">
             {/* Header section for contact page title and intro text. */}
-            <motion.section
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <h1 className="text-5xl justify-center text-center  font-bold mb-4">
+            <section>
+              <h1 className="mb-4 break-words text-center text-3xl font-bold sm:text-4xl lg:text-5xl">
                 Contact NilNovaz Technologies
               </h1>
-              <p className="text-xl font-bold text-yellow-400 max-w-4xl mx-auto">
+              <p className="mx-auto max-w-4xl text-center text-base font-bold text-yellow-400 sm:text-xl">
                 We'd love to hear from you. Whether you have a project,
                 partnership, or inquiry, our team is ready to help.
               </p>
-            </motion.section>
+            </section>
 
             {/* Main contact section containing info cards and form. */}
-            <motion.section
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12"
+            <section
+              className="mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 gap-8 px-0 pt-8 pb-12 sm:pt-10 sm:pb-16 lg:grid-cols-2 lg:gap-12 lg:px-6 lg:pt-10 lg:pb-20"
             >
               {/* Contact information block. */}
-              <div>
-                <h2 className="text-4xl font-extrabold text-pink-500 mb-8 ">
+              <div className="min-w-0">
+                <h2 className="mb-8 text-3xl font-extrabold text-pink-500 sm:text-4xl">
                   Get In Touch
                 </h2>
                 <div className="space-y-8">
@@ -100,7 +83,7 @@ function Contact() {
                       <h3 className="font-extrabold text-green-500 text-lg">
                         Email
                       </h3>
-                      <p className="text-red-600">
+                      <p className="break-all text-red-600">
                         nilnovaztech.26.ss@gmail.com
                       </p>
                     </div>
@@ -109,7 +92,7 @@ function Contact() {
 
                 {/* Social links section. */}
                 <div className="mt-12">
-                  <h3 className="font-extrabold text-pink-500 text-4xl mb-4">
+                  <h3 className="mb-4 text-3xl font-extrabold text-pink-500 sm:text-4xl">
                     Follow Us
                   </h3>
                   <div className="flex gap-5 text-2xl">
@@ -129,12 +112,12 @@ function Contact() {
               </div>
 
               {/* Contact form block. */}
-              <div className="bg-[#010535]/40 rounded-2xl shadow-lg p-8">
-                <h2 className="text-4xl font-extrabold text-pink-500 mb-8">
+              <div className="w-full min-w-0 rounded-2xl bg-[#010535]/40 p-4 shadow-lg sm:p-6 lg:p-8">
+                <h2 className="mb-8 text-2xl font-extrabold text-pink-500 sm:text-3xl lg:text-4xl">
                   Send Us a Message
                 </h2>
                <form
-  className="space-y-6"
+  className="w-full min-w-0 space-y-6"
   action="https://formspree.io/f/xzebdbvl"
   method="POST"
 >
@@ -142,7 +125,7 @@ function Contact() {
     type="text"
     name="name"
     placeholder="Full Name"
-    className="w-full border-2 border-cyan-400/30 rounded-xl px-5 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -150,7 +133,7 @@ function Contact() {
     type="email"
     name="email"
     placeholder="Email Address"
-    className="w-full border-2 border-cyan-400/30 rounded-xl px-5 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -158,7 +141,7 @@ function Contact() {
     type="text"
     name="subject"
     placeholder="Subject"
-    className="w-full border-2 border-cyan-400/30 rounded-xl px-5 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -166,7 +149,7 @@ function Contact() {
     name="message"
     rows="6"
     placeholder="Your Message"
-    className="w-full border-2 border-cyan-400/30 rounded-xl px-5 py-3 outline-none focus:ring-2 focus:ring-blue-500"
+    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -178,10 +161,10 @@ function Contact() {
   </button>
 </form>
               </div>
-            </motion.section>
+            </section>
 
             {/* Google Maps link section. */}
-            <motion.section className="place-items-center max-w-7xl mx-auto px-6 pb-20">
+            <section className="place-items-center max-w-7xl mx-auto px-6 pb-20">
               <div className="bg-red-100 h-auto rounded-2xl flex items-center justify-center">
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=NilNovaz+Technologies+Juba+South+Sudan"
@@ -192,7 +175,7 @@ function Contact() {
                   Get Directions on Google Maps
                 </a>
               </div>
-            </motion.section>
+            </section>
           </div>
         </div>
      

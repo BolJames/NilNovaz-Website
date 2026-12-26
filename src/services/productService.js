@@ -10,14 +10,6 @@
 // const products = await productService.getProducts();
 
 import products from "../data/products";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import { convertToUsd } from "../utils/currencyFormatter";
->>>>>>> origin/master
-=======
-import { convertToUsd } from "../utils/currencyFormatter";
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 /**
  * Simulates API delay for realistic async behavior
@@ -167,15 +159,7 @@ export const searchProducts = async (query) => {
     }
 
     await sleep(API_DELAY);
-<<<<<<< HEAD
-<<<<<<< HEAD
     const lowerQuery = query.toLowerCase();
-=======
-    const lowerQuery = query.trim().toLowerCase();
->>>>>>> origin/master
-=======
-    const lowerQuery = query.trim().toLowerCase();
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     return products.filter((p) => {
       return (
         p.name.toLowerCase().includes(lowerQuery) ||
@@ -264,29 +248,10 @@ export const sortProducts = (productList, sortBy) => {
       sorted.sort((a, b) => b.featured - a.featured);
       break;
     case "price-low-high":
-<<<<<<< HEAD
-<<<<<<< HEAD
       sorted.sort((a, b) => a.price - b.price);
       break;
     case "price-high-low":
       sorted.sort((a, b) => b.price - a.price);
-=======
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
-      sorted.sort(
-        (a, b) =>
-          convertToUsd(a.price, a.currency) - convertToUsd(b.price, b.currency)
-      );
-      break;
-    case "price-high-low":
-      sorted.sort(
-        (a, b) =>
-          convertToUsd(b.price, b.currency) - convertToUsd(a.price, a.currency)
-      );
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
       break;
     case "rating":
       sorted.sort((a, b) => b.rating - a.rating);
@@ -341,15 +306,7 @@ export const getSubcategoriesByCategory = async (category) => {
  */
 export const getPriceRange = async () => {
   try {
-<<<<<<< HEAD
-<<<<<<< HEAD
     const prices = products.map((p) => p.price);
-=======
-    const prices = products.map((p) => convertToUsd(p.price, p.currency));
->>>>>>> origin/master
-=======
-    const prices = products.map((p) => convertToUsd(p.price, p.currency));
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     return {
       min: Math.min(...prices),
       max: Math.max(...prices),

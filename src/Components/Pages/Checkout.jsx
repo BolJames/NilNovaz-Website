@@ -15,20 +15,10 @@ import {
   FaCheck,
   FaLock,
   FaCreditCard,
-<<<<<<< HEAD
-<<<<<<< HEAD
   FaWallet,
   FaUniversity,
-=======
-  FaUniversity,
-  FaMobileAlt,
+  FaMobile,
   FaMoneyBillWave,
->>>>>>> origin/master
-=======
-  FaUniversity,
-  FaMobileAlt,
-  FaMoneyBillWave,
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
@@ -53,10 +43,10 @@ const Checkout = () => {
     city: "",
     state: "",
     postalCode: "",
-    country: "India",
+    country: "United States",
 
     // Payment
-    paymentMethod: "card",
+    paymentMethod: "stripe",
     cardNumber: "",
     expiryDate: "",
     cvv: "",
@@ -305,18 +295,13 @@ const Checkout = () => {
                       onChange={handleInputChange}
                       className="px-4 py-3 rounded-lg bg-white/10 border border-cyan-400/20 text-white outline-none focus:border-cyan-400/50 transition-all"
                     >
-                      <option value="India">India</option>
-                      <option value="USA">USA</option>
-                      <option value="UK">UK</option>
+                      <option value="United States">United States</option>
+                      <option value="Rwanda">Rwanda</option>
+                      <option value="South Sudan">South Sudan</option>
+                      <option value="Kenya">Kenya</option>
+                      <option value="Uganda">Uganda</option>
+                      <option value="United Kingdom">United Kingdom</option>
                       <option value="Canada">Canada</option>
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                      <option value="Rwanda">Rwanda</option>
->>>>>>> origin/master
-=======
-                      <option value="Rwanda">Rwanda</option>
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     </select>
                   </div>
 
@@ -348,32 +333,12 @@ const Checkout = () => {
 
                 <div className="space-y-3 mb-6">
                   {[
-                    { id: "card", label: "Credit / Debit Card", icon: FaCreditCard },
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    { id: "upi", label: "UPI", icon: FaWallet },
-                    { id: "bank", label: "Bank Transfer", icon: FaUniversity },
-=======
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     { id: "stripe", label: "Stripe Pay", icon: FaCreditCard },
-                    { id: "mobile-money", label: "Mobile Money", icon: FaMobileAlt },
-                    { id: "mpesa", label: "M-Pesa", icon: FaMobileAlt },
-                    {
-                      id: "rwanda-mobile-money",
-                      label: "Rwanda Mobile Money (MTN MoMo / Airtel Money)",
-                      icon: FaMobileAlt,
-                    },
+                    { id: "mobile-money", label: "Mobile Money", icon: FaMobile },
+                    { id: "mpesa", label: "M-Pesa", icon: FaWallet },
+                    { id: "rwanda", label: "Rwanda Mobile Money", icon: FaMoneyBillWave },
                     { id: "bank", label: "Bank Transfer", icon: FaUniversity },
-                    {
-                      id: "cash-on-delivery",
-                      label: "Cash on Delivery",
-                      icon: FaMoneyBillWave,
-                    },
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                    { id: "cod", label: "Cash on Delivery", icon: FaMoneyBillWave },
                   ].map((method) => (
                     <label
                       key={method.id}
@@ -395,7 +360,7 @@ const Checkout = () => {
                   ))}
                 </div>
 
-                {formData.paymentMethod === "card" && (
+                {formData.paymentMethod === "stripe" && (
                   <div className="space-y-4 mb-6 pb-6 border-b border-cyan-400/10">
                     <input
                       type="text"
@@ -438,21 +403,32 @@ const Checkout = () => {
                   </div>
                 )}
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
-                <p className="mb-6 text-sm text-amber-300">
-                  Payment processing is not connected yet. These options are
-                  displayed for checkout selection; order placement currently
-                  runs in demo mode.
-                </p>
+                {["mobile-money", "mpesa", "rwanda"].includes(formData.paymentMethod) && (
+                  <div className="mb-6 rounded-lg border border-cyan-400/20 bg-white/5 p-4">
+                    <p className="mb-3 text-sm font-semibold text-cyan-300">
+                      {formData.paymentMethod === "rwanda"
+                        ? "Rwanda mobile money number"
+                        : formData.paymentMethod === "mpesa"
+                          ? "M-Pesa mobile number"
+                          : "Mobile money number"}
+                    </p>
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="+250 7xx xxx xxx"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      className="w-full rounded-lg border border-cyan-400/20 bg-white/10 px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-cyan-400/50"
+                    />
+                  </div>
+                )}
 
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                {formData.paymentMethod === "cod" && (
+                  <div className="mb-6 rounded-lg border border-green-400/20 bg-green-500/10 p-4 text-sm text-green-300">
+                    Pay securely with cash when your order is delivered.
+                  </div>
+                )}
+
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -513,18 +489,8 @@ const Checkout = () => {
                   <span>{formatLocalizedCurrency(total, "USD")}</span>
               </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
               <div className="mt-6 p-4 bg-green-500/10 border border-green-400/20 rounded-lg text-sm text-green-400 flex items-center gap-2">
-                <FaLock /> Secure checkout powered by Razorpay
-=======
-              <div className="mt-6 p-4 bg-amber-500/10 border border-amber-400/20 rounded-lg text-sm text-amber-300 flex items-center gap-2">
-                <FaLock /> Payment provider setup required to process payments
->>>>>>> origin/master
-=======
-              <div className="mt-6 p-4 bg-amber-500/10 border border-amber-400/20 rounded-lg text-sm text-amber-300 flex items-center gap-2">
-                <FaLock /> Payment provider setup required to process payments
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                <FaLock /> Secure checkout
               </div>
             </div>
           </motion.div>

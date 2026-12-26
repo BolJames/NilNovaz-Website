@@ -8,7 +8,7 @@ function Logo() {
       <motion.img
         src={LogoImage}
         alt="NilNovaz Technologies"
-        className="w-25 h-14 rounded-2x1 shadow-lg  hover :scale-0.2 shadow-blue-200"
+        className="h-12 w-20 rounded-2xl shadow-lg shadow-blue-200 sm:h-14 sm:w-25"
       
       />
 

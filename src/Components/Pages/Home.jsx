@@ -7,7 +7,7 @@ import Hero from "../Hero";
 // The main landing page component for the website.
 function Home() {
   return (
-    <div className="relative isolate min-h-screen ">
+    <div className="home-page relative isolate min-h-screen ">
       {/* Background overlay used for subtle page styling. */}
       <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden opacity-20">
       </div>

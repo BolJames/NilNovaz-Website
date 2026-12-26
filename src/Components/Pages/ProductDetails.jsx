@@ -398,15 +398,7 @@ const ProductDetails = () => {
             <div className="bg-cyan-500/10 border border-cyan-400/20 rounded-lg p-4 space-y-2">
               <h4 className="font-bold text-cyan-300">Shipping & Delivery</h4>
               <p className="text-sm text-gray-400">
-<<<<<<< HEAD
-<<<<<<< HEAD
-                Free delivery on orders above ₹500. Estimated delivery: 3-5 business days.
-=======
-                Free delivery on orders above {formatLocalizedCurrency(500, "INR")}. Estimated delivery: 3-5 business days.
->>>>>>> origin/master
-=======
-                Free delivery on orders above {formatLocalizedCurrency(500, "INR")}. Estimated delivery: 3-5 business days.
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                Free delivery on orders above $500. Estimated delivery: 3-5 business days.
               </p>
             </div>
           </motion.div>
@@ -414,11 +406,7 @@ const ProductDetails = () => {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <motion.section
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <section>
             <h2 className="text-3xl font-extrabold text-white mb-8">
               Related Products
             </h2>
@@ -431,7 +419,7 @@ const ProductDetails = () => {
                 />
               ))}
             </div>
-          </motion.section>
+          </section>
         )}
 
         {/* Back to Store */}

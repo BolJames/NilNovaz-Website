@@ -19,16 +19,16 @@ const Footer = () => {
       {/* Top Section */}
       <div className="max-w-7xl mx-auto px-6 lg:px-16 py-16">
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Company */}
-          <div>
+          <div className="min-w-0">
 
-            <h2 className="text-4xl font-extrabold text-blue-600">
+            <h2 className="text-3xl font-extrabold text-blue-600 sm:text-4xl">
               NilNovaz
             </h2>
 
-            <span className="text-red-400 font-extrabold text-4xl ">
+            <span className="text-red-400 font-extrabold text-3xl sm:text-4xl">
               Technologies
             </span>
 
@@ -83,7 +83,7 @@ const Footer = () => {
 
           {/* Quick Links */}
 
-          <div>
+          <div className="min-w-0">
 
             <h3 className="text-xl font-extrabold text-pink-400 mb-6">
               Quick Links
@@ -133,7 +133,7 @@ const Footer = () => {
 
           {/* Services */}
 
-          <div>
+          <div className="min-w-0">
 
             <h3 className="text-xl font-extrabold text-pink-400 mb-6">
               Our Services
@@ -159,7 +159,7 @@ const Footer = () => {
 
           {/* Contact */}
 
-          <div>
+          <div className="min-w-0">
 
             <h3 className="text-xl font-extrabold text-pink-400 mb-6">
               Contact Us
@@ -182,7 +182,7 @@ const Footer = () => {
 
                 <FaPhone className="text-blue-500 mt-1" />
 
-                <p>+211915159767/+2119222333666</p>
+                <p className="break-all">+211915159767/+2119222333666</p>
 
               </div>
 
@@ -190,7 +190,7 @@ const Footer = () => {
 
                 <FaEnvelope className="text-blue-500 mt-1" />
 
-                <p>nilnovaztech.26.ss@gmail.com</p>
+                <p className="break-all">nilnovaztech.26.ss@gmail.com</p>
 
               </div>
 
@@ -213,7 +213,7 @@ const Footer = () => {
             All Rights Reserved.
           </p>
 
-          <div className="flex gap-6 text-sm text-yellow-400">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-yellow-400">
 
             <Link to="/privacy-policy" className="hover:text-blue-500 transition font-semibold">
               Privacy Policy

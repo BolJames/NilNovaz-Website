@@ -8,21 +8,12 @@ import {
   FaUsers,
   FaCertificate,
   FaArrowRight,
-  FaLanguage,
 } from "react-icons/fa";
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 // FRAMER MOTION IMPORTS
 // Provides animation utilities for the page.
-import { motion, scale, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 
-import { useNavigate } from "react-router-dom";
-
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 // PROGRAM DATA
 // Defines each education program displayed in the grid.
 const programs = [
@@ -106,8 +97,6 @@ const programs = [
 
 ];
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 // ANIMATION VARIANTS
 // Controls the staggered entrance of program cards.
 const containerVariants = {
@@ -142,35 +131,10 @@ const cardVariants = {
 // EDUCATION COMPONENT
 // Displays the education programs and learning offerings.
 const Education = () => {
-  const navigate = useNavigate ();
-=======
-// EDUCATION COMPONENT
-// Displays the education programs and learning offerings.
-const Education = () => {
->>>>>>> origin/master
-=======
-// EDUCATION COMPONENT
-// Displays the education programs and learning offerings.
-const Education = () => {
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
-  // Setup scroll-based motion values for future use.
-  //const { scrollYProgress } = useScroll();
-  //const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  //const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
-
-<<<<<<< HEAD
-<<<<<<< HEAD
   return ( 
    
         <motion.section
           id="education"
-          initial={{ opacity: 0, y: 80 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{
-            duration: 0.9,
-            ease: [0.22, 1, 0.36, 1],
-          }}
           className="
     relative
     overflow-hidden
@@ -179,15 +143,11 @@ const Education = () => {
     bg-[#010535]/40
     backdrop-blur-xl
     shadow-[0_0_30px_rgba(59,130,246,.4)]
-    transition-all
-    duration-500
-    hover:border-[#FBFC13]/70
-    hover:shadow-[0_0_50px_rgba(251,252,19,.5)]
     pt-20
     pb-24
     "
         >
-          
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
             {/* Page heading section. */}
             <motion.div
               initial={{ opacity: 0, y: 60 }}
@@ -200,10 +160,10 @@ const Education = () => {
               className="text-center mb-20"
             >
               <div className="text-center mb-16">
-                <p className="text-blue-600 text-3xl font-extrabold uppercase tracking-wider">
+                <p className="text-blue-600 text-3xl lg:text-5xl font-extrabold uppercase tracking-widest">
                   Welcome to NilNovaz Technologies Education Section
                 </p>
-                <h2 className="text-[#ff0000] text-4xl font-bold mt-3">
+                <h2 className="text-[#ff0000] text-3xl lg:text-4xl font-bold mt-3">
                   Learn Skills That Shape the Future
                 </h2>
                 <p className="text-white/90 font-extrabold max-w-3xl mx-auto mt-5">
@@ -216,12 +176,13 @@ const Education = () => {
               </div>
             </motion.div>
 
-            <div className="text-yellow-400 text-4x1 text-center font-extrabold mb-5">
-             <p>Our Courses and Certifications</p>
+            <div className="text-yellow-400 text-3xl lg:text-4xl text-center font-extrabold mb-10">
+              <p>Our Courses and Certifications</p>
+            </div>
           
             {/* Education program cards grid. */}
             <motion.div
-              className=" grid gap-5 md:grid-cols-2 xl:grid-cols-5"
+              className="mx-auto grid max-w-[1500px] gap-5 md:grid-cols-2 xl:grid-cols-5"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -247,7 +208,7 @@ const Education = () => {
                     border
                     border-white/10
                     rounded-3xl
-                     p-8
+                     p-6
                      flex
                     flex-col
                     h-full
@@ -279,7 +240,7 @@ const Education = () => {
                   >
                     {program.icon}
                   </motion.div>
-                  <h3 className="reference-card__title font-extrabold text-green-400 mb-4">
+                  <h3 className="reference-card__title text-lg sm:text-xl font-extrabold text-green-400 mb-4">
                     {program.title}
                   </h3>
                   </div>
@@ -293,88 +254,21 @@ const Education = () => {
                 </motion.div>
               ))}
             </motion.div>
+          <div className="mt-12 flex justify-center">
+            <motion.button
+              type="button"
+              className="h-12 rounded-xl bg-blue-600 px-8 font-extrabold text-white shadow-lg shadow-blue-950/40 hover:bg-cyan-500"
+              onClick={() => alert("Nil2Academy Launching soon")}
+              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              Getting started
+            </motion.button>
           </div>
-
-          <button className=" h-11 w-30 rounded-xl ml-30 mt-10 bg-red-600 hover:bg-blue-600 "
-          onClick= {() => alert("Nil2Academy Launching soon")}
-          whileTap={{ scale: 0.9 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          whileHover={ {scale :2.5}}
-          
-          >
-            Getting started
-          </button>
+        </div>
         </motion.section>
     
-=======
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
-  return (
-    <section
-      id="education"
-      className="relative overflow-hidden border border-cyan-400/30 bg-[#010535]/40 px-5 py-16 shadow-[0_0_30px_rgba(59,130,246,.4)] backdrop-blur-xl transition-all duration-500 hover:border-[#FBFC13]/70 hover:shadow-[0_0_50px_rgba(251,252,19,.5)] sm:px-8 sm:py-20 lg:px-16"
-    >
-      <div className="mx-auto max-w-[1600px]">
-        <header className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300 sm:text-base">
-            Welcome to NilNovaz Technologies Education Section
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-            Learn Skills That Shape the Future
-          </h2>
-          <p className="mx-auto mt-5 max-w-3xl leading-7 text-slate-300">
-            NilNovaz Technologies equips students and professionals with practical,
-            industry-relevant skills through expert-led training, mentorship, and
-            career-focused learning programs. Through our Nil2Academy platform, we
-            offer industry-oriented courses that help learners build competitive
-            skills and projects that solve real-world problems.
-          </p>
-        </header>
-
-        <h3 className="mb-8 text-center text-2xl font-extrabold text-white sm:text-3xl">
-          Our Courses and Certifications
-        </h3>
-
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {programs.map((program) => (
-            <article
-              key={program.id}
-              className="reference-card service-card flex h-full flex-col"
-            >
-              <div className="reference-card__header">
-                <div className="reference-card__icon grid h-16 w-16 shrink-0 place-items-center rounded-2xl">
-                  {program.icon}
-                </div>
-                <h3 className="reference-card__title">{program.title}</h3>
-              </div>
-              <p className="reference-card__description flex-1">
-                {program.description}
-              </p>
-              <div className="reference-card__footer">
-                <span className="reference-card__meta">Learn with NilNovaz</span>
-                <span className="reference-card__cta">
-                  Explore <FaArrowRight />
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <button
-            type="button"
-            className="rounded-xl bg-red-600 px-6 py-3 font-bold text-white transition hover:bg-blue-600"
-            onClick={() => alert("Nil2Academy Launching soon")}
-          >
-            Getting started
-          </button>
-        </div>
-      </div>
-    </section>
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
   );
 };
 

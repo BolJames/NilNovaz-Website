@@ -22,13 +22,6 @@ const navLinks = [
   { name: "Education", path: "/education" },
   { name: "About", path: "/about" },
   { name: "Contacts", path: "/contacts" },
-<<<<<<< HEAD
-<<<<<<< HEAD
-    { name: "NilB2B", path: "/b2b" },
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 ];
 
 const exploreItems = [
@@ -36,18 +29,11 @@ const exploreItems = [
     title: "Digital Software Services",
     items: [
       { name: "Nilstore", path: "/products" },
-<<<<<<< HEAD
-<<<<<<< HEAD
-      { name: "NilB2B", path: "/b2b" },
       {
         name: "CapitaScope",
         path: "https://boljames.github.io/CapitaScope/",
         external: true,
       },
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     ],
   },
 
@@ -93,8 +79,6 @@ const exploreItems = [
     ],
   },
 
-<<<<<<< HEAD
-<<<<<<< HEAD
   {
     title: "Media & Insights",
     items: [
@@ -109,10 +93,6 @@ const exploreItems = [
     
     ],
   },
-=======
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
   {
     title: "Opportunities",
@@ -490,15 +470,7 @@ function NavBar() {
     //
     // Nil2Go:
     //
-<<<<<<< HEAD
-<<<<<<< HEAD
     // https://boljames.github.io/CapitaScope/
-=======
-    // External items can be opened in a separate tab.
->>>>>>> origin/master
-=======
-    // External items can be opened in a separate tab.
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
     //
     // Those links have:
     //
@@ -552,14 +524,6 @@ function NavBar() {
   return (
     <nav
       className="
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        site-navbar
->>>>>>> origin/master
-=======
-        site-navbar
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
         relative
         z-50
         bg-[#04113a]
@@ -576,7 +540,7 @@ function NavBar() {
         className="
           max-w-8xl
           mx-auto
-          min-h-20
+          min-h-16
           px-3
           sm:px-5
           lg:px-6
@@ -593,9 +557,11 @@ function NavBar() {
         <div
           ref={exploreRef}
           className="
+            hidden
+            min-[360px]:block
             relative
             flex-shrink-0
-            w-[130px]
+            w-[90px]
             sm:w-[170px]
             lg:w-[190px]
           "
@@ -870,7 +836,7 @@ function NavBar() {
                           duration-200
 
                           hover:bg-cyan-400/10
-                          hover:text-cyan-300
+                          hover:text-blue-300
                           hover:translate-x-1
                         "
                       >
@@ -1000,9 +966,9 @@ function NavBar() {
                 h-6
                 rounded-full
                 bg-gradient-to-r
-                from-[#FBFC13]
-                to-yellow-500
-                text-black
+                from-blue-600
+                to-cyan-500
+                text-white
                 font-bold
                 text-xs
                 flex

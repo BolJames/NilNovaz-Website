@@ -13,18 +13,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaTrash, FaShoppingBag, FaArrowRight, FaMinus, FaPlus } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
-<<<<<<< HEAD
-<<<<<<< HEAD
 import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
-=======
-import {
-  convertToUsd,
-  formatLocalizedCurrency,
-} from "../../utils/currencyFormatter";
->>>>>>> origin/master
-=======
-import { formatLocalizedCurrency } from "../../utils/currencyFormatter";
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -70,23 +59,10 @@ const Cart = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
           <h1 className="text-4xl font-extrabold text-white mb-2">
             Shopping Cart
           </h1>
           <p className="text-gray-400">
-<<<<<<< HEAD
-=======
-          <h1 className="text-4xl font-extrabold text-center text-white mb-2">
-            Shopping Cart
-          </h1>
-          <p className="text-gray-400 text-center">
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
             {items.length} item{items.length !== 1 ? "s" : ""} in your cart
           </p>
         </motion.div>
@@ -95,7 +71,7 @@ const Cart = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mx-auto w-full max-w-5xl rounded-[16px] border border-cyan-400/20 bg-gradient-to-br from-white/5 to-white/10 p-4 backdrop-blur-xl sm:p-6"
+          className="mx-auto w-full max-w-5xl rounded-[16px] border border-blue-400/30 bg-gradient-to-br from-[#0b1f4d] to-[#071426] p-4 shadow-[0_20px_60px_rgba(15,76,160,.18)] backdrop-blur-xl sm:p-6"
         >
           {/* Cart Items */}
           <div className="mx-auto w-full space-y-4">
@@ -108,15 +84,15 @@ const Cart = () => {
                 className="
                   rounded-[16px]
                   border
-                  border-cyan-400/20
+                  border-blue-400/30
                   bg-gradient-to-br
-                  from-white/5
-                  to-white/10
+                  from-[#10295a]
+                  to-[#0a1a38]
                   backdrop-blur-xl
                   p-6
                   flex
                   gap-4
-                  hover:border-cyan-400/50
+                  hover:border-blue-300/60
                   transition-all
                 "
               >
@@ -202,23 +178,10 @@ const Cart = () => {
                 <div className="flex justify-between items-center text-gray-400 text-sm">
                   <span>Delivery</span>
                   <span>
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
                     {subtotal > 500 ? (
                       <span className="text-green-400">Free</span>
                     ) : (
-                      "₹99"
-<<<<<<< HEAD
-=======
-                    {subtotal > convertToUsd(500, "INR") ? (
-                      <span className="text-green-400">Free</span>
-                    ) : (
-                      formatLocalizedCurrency(99, "INR")
->>>>>>> origin/master
-=======
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                      "$9.99"
                     )}
                   </span>
                 </div>
@@ -313,15 +276,7 @@ const Cart = () => {
 
               {/* Info */}
               <div className="bg-cyan-500/10 border border-cyan-400/20 rounded-lg p-3 text-xs text-gray-400 text-center">
-<<<<<<< HEAD
-<<<<<<< HEAD
-                ✓ Free delivery on orders above ₹500
-=======
-                ✓ Free delivery on orders above {formatLocalizedCurrency(500, "INR")}
->>>>>>> origin/master
-=======
-                ✓ Free delivery on orders above ₹500
->>>>>>> a5f5d261d5faa06ae00b8a46fc8146d9fe84c32f
+                ✓ Free delivery on orders above $500
               </div>
             </div>
           </div>
