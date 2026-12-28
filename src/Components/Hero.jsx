@@ -86,7 +86,7 @@ const Hero = () => {
       {/* ======================================================
           HERO HEADING AREA
           ====================================================== */}
-<div className="max-w-[1600px] mx-auto px-8 lg:px-16">
+<div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-16">
       <motion.div
         initial={{ opacity: 0, y: -80 }}
         // Initial state:
@@ -105,7 +105,7 @@ const Hero = () => {
         // Animation lasts 1 second.
         // The custom easing curve makes the movement feel smooth.
 
-        className="relative z-10 text-center mb-16 sm:mb-20"
+        className="hero-section__heading-area relative z-10 text-center mb-16 sm:mb-20"
         // relative -> allows the rocket to be positioned relative to this container.
         // text-center -> centers the text.
         // mb-20 -> creates space below the heading area.
@@ -121,6 +121,7 @@ const Hero = () => {
           transition={{ duration: 0.7 }}
 
           className="
+            hero-section__title
             text-3xl 
             font-extrabold
             tracking-wider
@@ -249,7 +250,7 @@ const Hero = () => {
           MAIN HERO CONTENT
           ====================================================== */}
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-16 w-full">
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-16 w-full">
         {/*
           max-w-7xl -> limits the content width.
           mx-auto -> centers the content horizontally.
@@ -264,7 +265,7 @@ const Hero = () => {
             TWO-COLUMN HERO LAYOUT
             ==================================================== */}
 
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
+        <div className="hero-section__content-grid grid lg:grid-cols-2 gap-6 lg:gap-14 items-center">
           {/*
             grid -> creates a CSS Grid layout.
             lg:grid-cols-2 -> creates two columns on large screens.
@@ -278,6 +279,7 @@ const Hero = () => {
               ================================================== */}
 
           <motion.div
+            className="hero-section__copy-card"
             initial={{
               opacity: 0,
               x: -80,
@@ -297,7 +299,7 @@ const Hero = () => {
           >
 
 
-            <div className="flex flex-wrap gap-5 ">
+            <div className="hero-section__copy-text flex flex-wrap gap-5">
               {/*
                 flex -> creates a flexible layout.
                 flex-wrap -> allows content to wrap if necessary.
@@ -306,7 +308,7 @@ const Hero = () => {
               */}
 
 
-              <p className="text-xl font-extrabold leading-9 max-w-2xl">
+              <p className="max-w-2xl text-xl font-extrabold leading-9">
                 {/*
                   text-xl -> makes the paragraph large.
                   font-extrabold -> makes the text bold.
@@ -329,7 +331,7 @@ const Hero = () => {
                 HERO BUTTONS
                 ================================================== */}
 
-            <div className="flex flex-wrap gap-5 mt-10">
+            <div className="hero-section__actions flex flex-wrap justify-center gap-5 mt-10">
               {/*
                 flex -> places buttons horizontally.
                 flex-wrap -> allows buttons to move to a new line on small screens.
@@ -412,7 +414,7 @@ const Hero = () => {
             }}
             // Image animation lasts 0.8 seconds.
 
-            className="relative flex justify-center"
+            className="hero-section__image-card relative flex justify-center"
             // relative -> allows the glow to be positioned relative to this container.
             // flex -> creates a flexible layout.
             // justify-center -> centers the image horizontally.
@@ -454,6 +456,8 @@ const Hero = () => {
 
               className="
                 w-full
+                h-64
+                sm:h-auto
                 max-w-2xl
                 rounded-[30px]
                 object-cover

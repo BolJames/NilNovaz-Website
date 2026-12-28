@@ -1,10 +1,10 @@
 const CookiePolicy = () => (
-  <section className="min-h-screen bg-slate-50 text-slate-700">
+  <section className="legal-policy-page min-h-screen bg-slate-50 text-slate-700">
     {/* =====================================================
         HEADER
     ====================================================== */}
-    <div className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-5xl px-6 py-16 md:px-10 lg:px-16">
+    <div className="legal-policy-page__header border-b border-slate-200 bg-white">
+      <div className="legal-policy-page__header-inner mx-auto max-w-5xl px-6 py-16 md:px-10 lg:px-16">
         <div className="max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-600">
             NilNovaz Technologies
@@ -31,61 +31,8 @@ const CookiePolicy = () => (
     {/* =====================================================
         CONTENT
     ====================================================== */}
-    <div className="mx-auto max-w-5xl px-6 py-12 md:px-10 lg:px-16 lg:py-16">
-      <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
-
-        {/* -------------------------------------------------
-            TABLE OF CONTENTS
-        -------------------------------------------------- */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-500">
-              On this page
-            </p>
-
-            <nav className="space-y-3 text-sm">
-              <a
-                href="#what-cookies-do"
-                className="block text-slate-600 transition hover:text-cyan-600"
-              >
-                What cookies do
-              </a>
-
-              <a
-                href="#types"
-                className="block text-slate-600 transition hover:text-cyan-600"
-              >
-                Types we may use
-              </a>
-
-              <a
-                href="#your-choices"
-                className="block text-slate-600 transition hover:text-cyan-600"
-              >
-                Your choices
-              </a>
-
-              <a
-                href="#updates"
-                className="block text-slate-600 transition hover:text-cyan-600"
-              >
-                Updates
-              </a>
-
-              <a
-                href="#contact"
-                className="block text-slate-600 transition hover:text-cyan-600"
-              >
-                Contact
-              </a>
-            </nav>
-          </div>
-        </aside>
-
-        {/* -------------------------------------------------
-            POLICY CONTENT
-        -------------------------------------------------- */}
-        <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <div className="mx-auto max-w-5xl px-6 py-8 md:px-10 lg:px-16 lg:py-12">
+        <article className="legal-policy-page__article">
 
           {/* Introduction */}
           <div className="border-b border-slate-200 p-7 sm:p-10">
@@ -151,7 +98,7 @@ const CookiePolicy = () => (
                 </p>
 
                 {/* Cookie categories */}
-                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                <div className="mt-6 space-y-4">
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <h3 className="font-semibold text-slate-900">
                       Essential
@@ -270,7 +217,6 @@ const CookiePolicy = () => (
           </div>
         </article>
       </div>
-    </div>
   </section>
 );
 

@@ -17,7 +17,7 @@ import {
 function Contact() {
   return (
    
-    <div className="relative
+        <div className="relative
     overflow-hidden
     border
     border-cyan-400/30
@@ -34,10 +34,10 @@ function Contact() {
           <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-16">
             {/* Header section for contact page title and intro text. */}
             <section>
-              <h1 className="mb-4 break-words text-center text-3xl font-bold sm:text-4xl lg:text-5xl">
+              <h1 className="mx-auto mb-4 max-w-3xl text-center text-2xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 Contact NilNovaz Technologies
               </h1>
-              <p className="mx-auto max-w-4xl text-center text-base font-bold text-yellow-400 sm:text-xl">
+              <p className="mx-auto max-w-4xl text-center text-sm font-medium leading-6 text-yellow-400 sm:text-lg sm:leading-7">
                 We'd love to hear from you. Whether you have a project,
                 partnership, or inquiry, our team is ready to help.
               </p>
@@ -49,41 +49,41 @@ function Contact() {
             >
               {/* Contact information block. */}
               <div className="min-w-0">
-                <h2 className="mb-8 text-3xl font-extrabold text-pink-500 sm:text-4xl">
+                <h2 className="mb-6 text-2xl font-extrabold leading-tight text-pink-500 sm:mb-8 sm:text-3xl lg:text-4xl">
                   Get In Touch
                 </h2>
-                <div className="space-y-8">
-                  <div className="flex gap-5">
-                    <FaMapMarkerAlt className="text-blue-600 text-2xl mt-1" />
-                    <div>
-                      <h3 className="font-extrabold text-green-500 text-lg">
+                <div className="space-y-6 sm:space-y-8">
+                  <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+                    <FaMapMarkerAlt className="mt-1 shrink-0 text-xl text-blue-600 sm:text-2xl" />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-extrabold leading-snug text-green-500 sm:text-lg">
                         Office
                       </h3>
-                      <p className="text-red-600">
+                      <p className="break-words text-sm leading-relaxed text-red-600 sm:text-base">
                         Juba, Custom, South Sudan 
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex gap-5">
-                    <FaPhoneAlt className="text-blue-600 text-2xl mt-1" />
-                    <div>
-                      <h3 className="font-extrabold text-green-500 text-lg">
+                  <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+                    <FaPhoneAlt className="mt-1 shrink-0 text-xl text-blue-600 sm:text-2xl" />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-extrabold leading-snug text-green-500 sm:text-lg">
                         Phone
                       </h3>
-                      <p className="text-red-600">
+                      <p className="break-words text-sm leading-relaxed text-red-600 sm:text-base">
                         +211 922 222 222
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex gap-5">
-                    <FaEnvelope className="text-blue-600 text-2xl mt-1" />
-                    <div>
-                      <h3 className="font-extrabold text-green-500 text-lg">
+                  <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+                    <FaEnvelope className="mt-1 shrink-0 text-xl text-blue-600 sm:text-2xl" />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-extrabold leading-snug text-green-500 sm:text-lg">
                         Email
                       </h3>
-                      <p className="break-all text-red-600">
+                      <p className="break-all text-sm leading-relaxed text-red-600 sm:text-base">
                         nilnovaztech.26.ss@gmail.com
                       </p>
                     </div>
@@ -91,11 +91,11 @@ function Contact() {
                 </div>
 
                 {/* Social links section. */}
-                <div className="mt-12">
-                  <h3 className="mb-4 text-3xl font-extrabold text-pink-500 sm:text-4xl">
+                <div className="mt-10 sm:mt-12">
+                  <h3 className="mb-4 text-2xl font-extrabold leading-tight text-pink-500 sm:text-3xl">
                     Follow Us
                   </h3>
-                  <div className="flex gap-5 text-2xl">
+                  <div className="flex gap-5 text-xl sm:text-2xl">
                     <a
                       href="https://www.facebook.com/share/19FXiiq1TU/"
                       target="_blank"
@@ -112,12 +112,12 @@ function Contact() {
               </div>
 
               {/* Contact form block. */}
-              <div className="w-full min-w-0 rounded-2xl bg-[#010535]/40 p-4 shadow-lg sm:p-6 lg:p-8">
-                <h2 className="mb-8 text-2xl font-extrabold text-pink-500 sm:text-3xl lg:text-4xl">
+              <div className="w-full min-w-0 rounded-2xl bg-[#010535]/40 p-5 shadow-lg sm:p-6 lg:p-8">
+                <h2 className="mb-6 text-xl font-extrabold leading-tight text-pink-500 sm:mb-8 sm:text-2xl lg:text-3xl">
                   Send Us a Message
                 </h2>
                <form
-  className="w-full min-w-0 space-y-6"
+  className="w-full min-w-0 space-y-5 sm:space-y-6"
   action="https://formspree.io/f/xzebdbvl"
   method="POST"
 >
@@ -125,7 +125,7 @@ function Contact() {
     type="text"
     name="name"
     placeholder="Full Name"
-    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
+    className="w-full min-w-0 rounded-xl border-2 border-cyan-400/30 px-4 py-3 text-base leading-6 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -133,7 +133,7 @@ function Contact() {
     type="email"
     name="email"
     placeholder="Email Address"
-    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
+    className="w-full min-w-0 rounded-xl border-2 border-cyan-400/30 px-4 py-3 text-base leading-6 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -141,7 +141,7 @@ function Contact() {
     type="text"
     name="subject"
     placeholder="Subject"
-    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
+    className="w-full min-w-0 rounded-xl border-2 border-cyan-400/30 px-4 py-3 text-base leading-6 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
@@ -149,13 +149,13 @@ function Contact() {
     name="message"
     rows="6"
     placeholder="Your Message"
-    className="w-full min-w-0 border-2 border-cyan-400/30 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
+    className="w-full min-w-0 rounded-xl border-2 border-cyan-400/30 px-4 py-3 text-base leading-6 outline-none focus:ring-2 focus:ring-blue-500 sm:px-5"
     required
   />
 
   <button
     type="submit"
-    className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 rounded-xl transition"
+    className="rounded-xl bg-pink-600 px-6 py-3 text-base font-semibold text-white transition hover:bg-pink-700 sm:px-8"
   >
     Send Message
   </button>
@@ -164,13 +164,13 @@ function Contact() {
             </section>
 
             {/* Google Maps link section. */}
-            <section className="place-items-center max-w-7xl mx-auto px-6 pb-20">
-              <div className="bg-red-100 h-auto rounded-2xl flex items-center justify-center">
+            <section className="mx-auto grid max-w-7xl place-items-center px-0 pb-16 sm:px-6 sm:pb-20">
+              <div className="flex h-auto w-full items-center justify-center rounded-2xl bg-red-100">
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=NilNovaz+Technologies+Juba+South+Sudan"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-xl bg-green-600 text-white hover:bg-blue-700 transition"
+                  className="rounded-xl bg-green-600 px-5 py-3 text-center text-sm font-semibold leading-relaxed text-white transition hover:bg-blue-700 sm:px-6 sm:text-base"
                 >
                   Get Directions on Google Maps
                 </a>

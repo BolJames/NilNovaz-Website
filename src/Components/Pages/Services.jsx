@@ -84,8 +84,8 @@ const Services = () => {
             viewport={{ once: true }}// Ensure the animation only happens once when the section first enters the viewport.
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="text-center mb-20">
-              <p className="text-blue-600 text-5xl font-extrabold uppercase tracking-widest">
+            <div className="mobile-text-card services-intro-card text-center mb-20">
+              <p className="text-blue-600 text-2xl font-extrabold uppercase tracking-[0.12em] sm:text-3xl lg:text-4xl">
                 Our Services
               </p>
               <h2 className="text-[#ff0000] text-4xl font-extrabold mt-3">

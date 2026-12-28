@@ -39,7 +39,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center mb-16"
+            className="mobile-text-card about-intro-card text-center mb-16"
           >
             <p className="text-blue-600 font-extrabold text-4xl uppercase tracking-widest">
               About Us
@@ -59,7 +59,7 @@ const About = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="grid lg:grid-cols-2 gap-16 items-center"
           >
-            <div>
+            <div className="mobile-text-card about-copy-card">
               <img
                 src={teamImage}
                 alt="Technology Team"

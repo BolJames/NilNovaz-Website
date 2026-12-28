@@ -29,11 +29,6 @@ const exploreItems = [
     title: "Digital Software Services",
     items: [
       { name: "Nilstore", path: "/products" },
-      {
-        name: "CapitaScope",
-        path: "https://boljames.github.io/CapitaScope/",
-        external: true,
-      },
     ],
   },
 

@@ -159,7 +159,7 @@ const Education = () => {
               }}
               className="text-center mb-20"
             >
-              <div className="text-center mb-16">
+              <div className="mobile-text-card education-intro-card text-center mb-16">
                 <p className="text-blue-600 text-3xl lg:text-5xl font-extrabold uppercase tracking-widest">
                   Welcome to NilNovaz Technologies Education Section
                 </p>
@@ -176,7 +176,7 @@ const Education = () => {
               </div>
             </motion.div>
 
-            <div className="text-yellow-400 text-3xl lg:text-4xl text-center font-extrabold mb-10">
+            <div className="mobile-text-card education-courses-heading text-yellow-400 text-3xl lg:text-4xl text-center font-extrabold mb-10">
               <p>Our Courses and Certifications</p>
             </div>
           
