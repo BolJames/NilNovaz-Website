@@ -63,6 +63,8 @@ const About = () => {
               <img
                 src={teamImage}
                 alt="Technology Team"
+                loading="lazy"
+                decoding="async"
                 className="rounded-3xl shadow-2xl w-full object-cover"
               />
             </div>

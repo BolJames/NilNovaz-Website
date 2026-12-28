@@ -77,9 +77,12 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await authService.logout();
-    setUser(null);
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      await authService.logout();
+    } finally {
+      setUser(null);
+      localStorage.removeItem(STORAGE_KEY);
+    }
   };
 
   const value = useMemo(

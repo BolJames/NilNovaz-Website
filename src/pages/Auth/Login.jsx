@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaGoogle, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import AccountMenu from "../../Components/AccountMenu";
 import { useAuth } from "../../context/AuthContext";
 
 export default function LoginPage() {
@@ -10,7 +11,7 @@ export default function LoginPage() {
   const { login, socialLogin } = useAuth();
 
   const [form, setForm] = useState({ email: "", password: "", remember: true });
-  const [error, setError] = useState("");
+  const [error, setError] = useState(location.state?.authError || "");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (event) => {
@@ -66,21 +67,24 @@ export default function LoginPage() {
             <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
               <p className="text-lg font-semibold">Account access across the ecosystem</p>
               <ul className="mt-4 space-y-2 text-sm text-slate-200">
-                <li>• Store</li>
-                <li>• Academy</li>
+                <li>• NilNovaz Store</li>
+                <li>• Nil2Academy</li>
                 <li>• Global Opportunities</li>
-                <li>• Studios</li>
+            
               </ul>
             </div>
           </div>
 
           <div className="auth-form-panel p-6 sm:p-10">
-            <div className="mb-8 flex items-center justify-between">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-700">Login</p>
                 <h2 className="mt-2 text-3xl font-bold text-slate-900">Sign in to your account</h2>
               </div>
-              <Link to="/" className="text-sm font-medium text-cyan-700 hover:text-cyan-800">Home</Link>
+              <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
+                <AccountMenu />
+                <Link to="/" className="text-sm font-medium text-cyan-700 hover:text-cyan-800">Home</Link>
+              </div>
             </div>
 
             <form className="space-y-5" onSubmit={handleSubmit} noValidate>

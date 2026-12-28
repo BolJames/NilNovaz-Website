@@ -164,18 +164,18 @@ function Contact() {
             </section>
 
             {/* Google Maps link section. */}
-            <section className="mx-auto grid max-w-7xl place-items-center px-0 pb-16 sm:px-6 sm:pb-20">
-              <div className="flex h-auto w-full items-center justify-center rounded-2xl bg-red-100">
+            
+              
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=NilNovaz+Technologies+Juba+South+Sudan"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl bg-green-600 px-5 py-3 text-center text-sm font-semibold leading-relaxed text-white transition hover:bg-blue-700 sm:px-6 sm:text-base"
+                  className="rounded-xl bg-green-600 px-5 py-3 text-center align-center text-sm font-semibold leading-relaxed text-white transition hover:bg-blue-700 sm:px-6 sm:text-base"
                 >
                   Get Directions on Google Maps
                 </a>
-              </div>
-            </section>
+             
+          
           </div>
         </div>
      

@@ -48,7 +48,12 @@ a {
 }
 
 .products-page .products-catalog {
-  background: rgba(12, 8, 7, 0.72);
+  background: linear-gradient(
+    145deg,
+    rgba(31, 41, 55, 0.88),
+    rgba(11, 31, 77, 0.94) 52%,
+    rgba(5, 11, 24, 0.96)
+  );
 }
 
 .products-page .products-filter-toggle,
@@ -1034,7 +1039,7 @@ a {
 }
 
 .tech-theme .legal-policy-page__header-inner {
-  padding: 2rem 0;
+  padding: 2rem clamp(20px, 5vw, 36px);
   color: #e2e8f0;
   background: transparent !important;
 }
@@ -1097,12 +1102,57 @@ a {
   color: #fde68a !important;
 }
 
+.tech-theme .legal-policy-page__header-inner h1 {
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.tech-theme .legal-policy-page__header-inner > div > p:last-child {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.tech-theme .legal-policy-page__article h2 {
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tech-theme .legal-policy-page__article p,
+.tech-theme .legal-policy-page__article li {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
 .tech-theme .legal-policy-page article [class*="rounded-"] {
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+  .tech-theme .legal-policy-page__header-inner {
+    padding: 1.75rem 20px;
+  }
+
+  .tech-theme .legal-policy-page__header-inner > div > p:first-child {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+
+  .tech-theme .legal-policy-page__header-inner > div > div {
+    margin-top: 1rem;
+  }
+
+  .tech-theme .legal-policy-page__article > div {
+    padding: 1.5rem 0 !important;
+  }
 }
 
 .carousel__arrow,

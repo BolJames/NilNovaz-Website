@@ -120,10 +120,10 @@ const StoreProducts = () => {
         className="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20">Browse stationery</button></motion.div>
     </div></section>
   
-    <section id="catalog" className="products-catalog relative px-4 pb-20 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl rounded-3xl p-5 sm:p-7 lg:p-10">
+    <section id="catalog" className="products-catalog relative px-2 pb-12 sm:px-4 sm:pb-20 lg:px-6"><div className="mx-auto max-w-[1600px] rounded-3xl p-2 sm:p-5 lg:p-8">
       
       <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} 
-      className="mb-8 flex flex-col gap-4 border-b border-slate-100 pb-7 sm:flex-row sm:items-end sm:justify-between">
+      className="mb-4 flex flex-col gap-4 border-b border-slate-100 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-7">
         <div><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-600"><FaTag />
          The collection</span><h2 className="mt-2 text-3xl font-black tracking-tight 
          text-white/90 sm:text-4xl">{activeSection?.title || "Shop all products"}</h2>
@@ -136,22 +136,22 @@ const StoreProducts = () => {
           <ProductFilters categories={categories} priceRange={priceRange} onFilterChange={setActiveFilters} />
           </aside><ProductGrid products={displayedProducts} isLoading={isLoading} 
          emptyMessage={searchQuery ? `No products found for “${searchQuery}”` : "No products match your filters"} /></div></div></section>
-    {!searchQuery && !Object.keys(activeFilters).length && featuredProducts.length > 0 && <section className="px-4 pb-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl"><div className="mb-8 flex items-end justify-between gap-5"><div>
+    {!searchQuery && !Object.keys(activeFilters).length && featuredProducts.length > 0 && <section className="px-2 pb-12 sm:px-4 sm:pb-20 lg:px-6">
+      <div className="mx-auto max-w-[1600px]"><div className="mb-5 flex items-end justify-between gap-5 sm:mb-8"><div>
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">Loved by customers</span>
         <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl text-white/90">Featured picks</h2></div><button onClick={() => navigate("/products")} 
         className="hidden items-center gap-2 text-sm font-bold text-blue-700 sm:flex">View all <FaArrowRight /></button></div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
+        <div className="grid grid-cols-5 gap-2 xl:grid-cols-6">{featuredProducts.map((p, i) => <ProductCard key={p.id} product={p} 
         index={i} />)}</div></div>
         
     </section>}
 
-    <section className="px-4 pb-20 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl 
-    space-y-16">{Object.entries(productSections).map(([id, section]) => { const products = allProducts.filter(section.matches).slice(0, 5); 
-    return products.length ? <section key={id} id={id} className="scroll-mt-24"><div className="mb-7 flex items-end justify-between gap-4"><div>
+    <section className="px-2 pb-12 sm:px-4 sm:pb-20 lg:px-6"><div className="mx-auto max-w-[1600px] 
+    space-y-8 sm:space-y-12">{Object.entries(productSections).map(([id, section]) => { const products = allProducts.filter(section.matches).slice(0, 5); 
+    return products.length ? <section key={id} id={id} className="scroll-mt-24"><div className="mb-4 flex items-end justify-between gap-4 sm:mb-6"><div>
       <h2 className="text-2xl font-extrabold text-white/90 tracking-tight sm:text-3xl">{section.title}</h2><p className="mt-2 text-yellow-400 font-extrabold text-2xl">{section.description}</p>
       </div><span className="hidden text-sm font-semibold text-pink-500 sm:block">{products.length} picks</span></div><div 
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
+      className="grid grid-cols-5 gap-2 xl:grid-cols-6">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
       </section> : null; })}</div></section>
     <section className="products-benefits px-4 py-10 sm:px-6"><div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
       {benefits.map(({ icon: Icon, title, text }) => <motion.div whileHover={{ y: -3 }} key={title} 

@@ -426,6 +426,8 @@ const Hero = () => {
 
             <motion.img
               src={heroImage}
+              fetchPriority="high"
+              decoding="async"
               // Uses the office.png image imported at the top.
 
               alt="NilNovaz Technologies Team"

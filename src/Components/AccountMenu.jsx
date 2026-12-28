@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FaSignInAlt, FaSignOutAlt, FaUser, FaUserCircle } from "react-icons/fa";
+import { FaSignInAlt, FaSignOutAlt, FaUser } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 
 export default function AccountMenu({ onNavigate }) {
@@ -22,10 +22,19 @@ export default function AccountMenu({ onNavigate }) {
     onNavigate?.();
   };
 
-  const handleLogout = () => {
-    logout();
-    closeMenu();
-    navigate("/");
+  const handleLogout = async () => {
+    let logoutError;
+    try {
+      await logout();
+    } catch (error) {
+      logoutError = error.message || "Server logout failed.";
+    } finally {
+      closeMenu();
+      navigate("/login", {
+        replace: true,
+        state: logoutError ? { authError: logoutError } : undefined,
+      });
+    }
   };
   return (
     <div ref={menuRef} className="relative">
@@ -35,14 +44,16 @@ export default function AccountMenu({ onNavigate }) {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-label={isAuthenticated ? `Account for ${user?.fullName || "User"}` : "Create account"}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-orange-400/30 bg-white/10 text-white transition hover:border-orange-400 hover:bg-orange-500/15 hover:text-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400"
+        className={isAuthenticated
+          ? "flex h-11 w-11 items-center justify-center rounded-full border border-orange-400/30 bg-white/10 text-white transition hover:border-orange-400 hover:bg-orange-500/15 hover:text-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          : "flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-orange-400/30 bg-white/10 px-4 text-sm font-bold text-white transition hover:border-orange-400 hover:bg-orange-500/15 hover:text-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-400"}
       >
         {isAuthenticated ? (
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-amber-300 text-sm font-black uppercase text-slate-950">
             {(user?.fullName || user?.email || "U").charAt(0)}
           </span>
         ) : (
-          <FaUserCircle className="text-2xl" />
+          <span>Create account</span>
         )}
       </button>
 

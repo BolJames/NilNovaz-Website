@@ -2,7 +2,7 @@
 // 1. IMPORTS
 
 // React Hook used to run code when the App component loads.
-import { useEffect } from "react";// useEffect is a React Hook that allows you to perform side effects in function components. 
+import { lazy, Suspense, useEffect } from "react";// useEffect is a React Hook that allows you to perform side effects in function components. 
 // It runs after the component renders and can be used for tasks like fetching data, setting up subscriptions, or manually changing the DOM.
 import Lenis from "lenis";// Lenis is a library that provides smooth scrolling.
 // React Router components used to create navigation between pages.
@@ -14,29 +14,30 @@ import {
 } from "react-router-dom";
 // 2. IMPORT WEBSITE PAGES
 import Home from "./Components/Pages/Home";
+import SeoManager from "./Components/SeoManager";
 import Services from "./Components/Pages/Services";
-import Products from "./Components/Pages/Products";
-import ProductDetails from "./Components/Pages/ProductDetails";
-import Cart from "./Components/Pages/Cart";
-import Checkout from "./Components/Pages/Checkout";
-import Education from "./Components/Pages/Education";
-import About from "./Components/Pages/About";
-import Contact from "./Components/Pages/Contacts";
-import LoginPage from "./pages/Auth/Login";
-import RegisterPage from "./pages/Auth/Register";
-import ForgotPasswordPage from "./pages/Auth/ForgotPassword";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+const Products = lazy(() => import("./Components/Pages/Products"));
+const ProductDetails = lazy(() => import("./Components/Pages/ProductDetails"));
+const Cart = lazy(() => import("./Components/Pages/Cart"));
+const Checkout = lazy(() => import("./Components/Pages/Checkout"));
+const Education = lazy(() => import("./Components/Pages/Education"));
+const About = lazy(() => import("./Components/Pages/About"));
+const Contact = lazy(() => import("./Components/Pages/Contacts"));
+const LoginPage = lazy(() => import("./pages/Auth/Login"));
+const RegisterPage = lazy(() => import("./pages/Auth/Register"));
+const ForgotPasswordPage = lazy(() => import("./pages/Auth/ForgotPassword"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 import ProtectedRoute from "./Components/ProtectedRoute";
 import Layout from "./Components/Layout";
 import AdminLayout from "./Components/admin/AdminLayout";
-import AccountPage from "./pages/AccountPage";
-import PrivacyPolicy from "./Components/Pages/PrivacyPolicy";
-import TermsAndConditions from "./Components/Pages/TermsAndConditions";
-import CookiePolicy from "./Components/Pages/CookiePolicy";
-import SoftwareDevelopmentRequest from "./Components/Pages/SoftwareDevelopmentRequest";
-import CareerOpportunities from "./Components/Pages/CareerOpportunities";
-import Blogs from "./Components/Pages/Blog";
-import TechNews from "./Components/Pages/TechNews";
+const AccountPage = lazy(() => import("./pages/AccountPage"));
+const PrivacyPolicy = lazy(() => import("./Components/Pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./Components/Pages/TermsAndConditions"));
+const CookiePolicy = lazy(() => import("./Components/Pages/CookiePolicy"));
+const SoftwareDevelopmentRequest = lazy(() => import("./Components/Pages/SoftwareDevelopmentRequest"));
+const CareerOpportunities = lazy(() => import("./Components/Pages/CareerOpportunities"));
+const Blogs = lazy(() => import("./Components/Pages/Blog"));
+const TechNews = lazy(() => import("./Components/Pages/TechNews"));
 import { CartProvider } from "./context/CartContext";// 3. IMPORT CART CONTEXT
 import "./App.css";// 4. IMPORT GLOBAL CSS, App.css contains styles that apply to the application.
 
@@ -68,23 +69,14 @@ function App() {
     });
 
 
-    // ========================================================
-    // 7. ANIMATION FRAME FUNCTION
-    // ========================================================
-
-    // This function continuously updates Lenis.
-    //
-    // "time" is provided automatically by
-    // requestAnimationFrame().
+    let animationFrameId;
     function raf(time) {
       lenis.raf(time);// Tell Lenis to update the current scroll position.
-      requestAnimationFrame(raf);// Ask the browser to run this function again on the next animation frame
-                                 
+      animationFrameId = window.requestAnimationFrame(raf);
     }
 
 
-    // Start the animation loop.
-    requestAnimationFrame(raf);
+    animationFrameId = window.requestAnimationFrame(raf);
 
 
     // 8. CLEANUP
@@ -97,6 +89,7 @@ function App() {
     // - animation loops don't continue running
     // - smooth scrolling is properly cleaned up
     return () => {
+      window.cancelAnimationFrame(animationFrameId);
       lenis.destroy();
     };
 
@@ -134,6 +127,7 @@ function App() {
         /products   -> Products
       */}
       <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <SeoManager />
 
       {/* ====================================================
           11. ROUTES CONTAINER
@@ -143,6 +137,7 @@ function App() {
         Routes contains all the different routes/pages
         available in the application.
       */}
+      <Suspense fallback={null}>
       <Routes>
 
 
@@ -363,6 +358,7 @@ function App() {
 
       {/* End of Routes */}
       </Routes>
+      </Suspense>
 
 
     {/* End of BrowserRouter */}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaGoogle, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import AccountMenu from "../../Components/AccountMenu";
 import { useAuth } from "../../context/AuthContext";
 
 const initialForm = {
@@ -103,30 +104,29 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-5 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="text-lg font-semibold">One account for every NilNovaz module</p>
+              <p className="text-lg font-semibold">One account for every NilNovaz Platform</p>
               <ul className="space-y-3 text-sm text-slate-200">
                 <li>• NilStore</li>
                 <li>• Global Opportunities</li>
                 <li>• Careers</li>
-
-                <li>• NilB2B</li>
-
                 <li>• Technology products</li>
 
-
-                <li>• Technology products</li>
+             
 
               </ul>
             </div>
           </div>
 
           <div className="auth-form-panel p-6 sm:p-10">
-            <div className="mb-8 flex items-center justify-between">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-sm font-medium uppercase tracking-[0.2em] text-black-600 font-extrabold">Welcome</p>
                 <h2 className="mt-2 text-3xl font-extrabold text-red-600">Create Your NilNovaz Account</h2>
               </div>
-              <Link to="/" className="text-sm font-medium text-cyan-700 hover:text-cyan-800">Back to Home</Link>
+              <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
+                <AccountMenu />
+                <Link to="/" className="text-sm font-medium text-cyan-700 hover:text-cyan-800">Back to Home</Link>
+              </div>
             </div>
 
             <form className="space-y-5" onSubmit={handleSubmit} noValidate>

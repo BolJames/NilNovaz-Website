@@ -22,6 +22,7 @@ import {
 import { useCart } from "../../context/CartContext";
 import ProductCard from "../Products/ProductCard";
 import * as productService from "../../services/productService";
+import { setSeoMetadata } from "../../utils/seo";
 import {
   formatLocalizedCurrency,
   calculateDiscount,
@@ -59,6 +60,17 @@ const ProductDetails = () => {
 
     loadProduct();
   }, [slug]);
+
+  useEffect(() => {
+    if (!product) return;
+
+    setSeoMetadata({
+      title: `${product.name} | NilNovaz Technologies`,
+      description:
+        product.description ||
+        `View ${product.name}, its availability, and related products from NilNovaz Technologies.`,
+    });
+  }, [product]);
 
   const handleAddToCart = async () => {
     if (!product || product.comingSoon) return;
@@ -163,6 +175,8 @@ const ProductDetails = () => {
               <img
                 src={product.image}
                 alt={product.name}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
 
